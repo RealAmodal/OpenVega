@@ -5,6 +5,8 @@ not a bootloader exploit, so the risk of using it as intended is low.
 
 OpenVega provides persistent root access for Vega OS.
 
+Release thread: [XDA Forums](https://xdaforums.com/t/root-openvega-persistent-root-for-vega-os-fire-tv-sticks-4k-select.4810626/)
+
 ## Requirements
 
 - Windows
