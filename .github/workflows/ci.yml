@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Test Python controller
+        run: python -m unittest discover -s tests -v
+      - name: Install ARM rebuild toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf ripgrep
+      - name: Rebuild device binaries
+        run: ./rootchain/source/rebuild-and-compare.sh --compile-only
+      - name: Build privacy-scanned release
+        run: ./tools/build-release.sh ci
+      - name: Verify release checksum
+        working-directory: dist
+        run: sha256sum -c OpenVega-ci.zip.sha256

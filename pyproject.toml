@@ -1,0 +1,11 @@
+[project]
+name = "openvega"
+version = "0.1.0"
+description = "Persistent root tooling for Vega OS"
+authors = [{ name = "Amodal" }]
+license = "GPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+openvega = "openvega.console:main"
