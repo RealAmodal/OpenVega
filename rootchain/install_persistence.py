@@ -99,11 +99,21 @@ def _result_detail(result: subprocess.CompletedProcess[str]) -> str:
     return " ".join(detail.split()) or f"exit {result.returncode}"
 
 
+def _root_run(adb: str, endpoint: str, helper: str, *command: str) -> subprocess.CompletedProcess[str]:
+    """Run one command as root and return the exit code the root helper reports."""
+    result = run(adb, endpoint, "shell", helper, *command)
+    match = re.search(r"^OPENVEGA_EXIT=([0-9]+)$", result.stdout, re.MULTILINE)
+    code = int(match.group(1)) if match else (result.returncode or 1)
+    return subprocess.CompletedProcess(result.args, code, result.stdout, result.stderr)
+
+
 def preflight(adb: str, endpoint: str) -> None:
     """Check every firmware-dependent installation step before persistent writes."""
     helper = "/run/devmode/openvega-roothelper"
     failures: list[str] = []
     warnings: list[str] = []
+    platform = run(adb, endpoint, "shell", "cat", "/etc/platform-info").stdout
+    direct = re.search(r'^PRODUCT_MODEL="?AFTCR001"?$', platform, re.MULTILINE) is not None
 
     def script_check(
         label: str,
@@ -152,11 +162,16 @@ def preflight(adb: str, endpoint: str) -> None:
         "OPENVEGA_USB_PREFLIGHT state=supported",
     )
 
-    network = run(
-        adb, endpoint, "shell", helper, "/bin/sh", "-c",
-        "chmod 0555 /tmp/openvega-install-networkctl && "
-        "/tmp/openvega-install-networkctl status",
-    )
+    if direct:
+        network = _root_run(adb, endpoint, helper, "/bin/chmod", "0555", "/tmp/openvega-install-networkctl")
+        if network.returncode == 0:
+            network = _root_run(adb, endpoint, helper, "/tmp/openvega-install-networkctl", "status")
+    else:
+        network = run(
+            adb, endpoint, "shell", helper, "/bin/sh", "-c",
+            "chmod 0555 /tmp/openvega-install-networkctl && "
+            "/tmp/openvega-install-networkctl status",
+        )
     if network.returncode or "net_intf_setting=" not in network.stdout:
         failures.append(f"Wi-Fi/Ethernet boot control: {_result_detail(network)}")
 
@@ -167,29 +182,47 @@ def preflight(adb: str, endpoint: str) -> None:
     if recovery.returncode:
         failures.append(f"backup root service: {_result_detail(recovery)}")
 
-    fos_flags = run(
-        adb, endpoint, "shell", helper, "/usr/bin/idme", "print", "fos_flags",
-    )
-    value = fos_flags.stdout.strip()
-    if fos_flags.returncode or not re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)", value):
-        failures.append(f"Developer Mode recovery flag: {_result_detail(fos_flags)}")
-
-    required_commands = ("setfattr", "systemctl", "sha256sum", "install")
-    for command in required_commands:
-        present = run(
-            adb, endpoint, "shell", helper, "/bin/sh", "-c",
-            f"command -v {command} >/dev/null",
+    if not direct:
+        fos_flags = run(
+            adb, endpoint, "shell", helper, "/usr/bin/idme", "print", "fos_flags",
         )
+        value = fos_flags.stdout.strip()
+        if fos_flags.returncode or not re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)", value):
+            failures.append(f"Developer Mode recovery flag: {_result_detail(fos_flags)}")
+
+    required_commands = {
+        "setfattr": "/usr/bin/setfattr",
+        "systemctl": "/bin/systemctl",
+        "sha256sum": "/usr/bin/sha256sum",
+        "install": "/usr/bin/install",
+    }
+    for command, path in required_commands.items():
+        if direct:
+            present = _root_run(adb, endpoint, helper, "/usr/bin/test", "-x", path)
+        else:
+            present = run(
+                adb, endpoint, "shell", helper, "/bin/sh", "-c",
+                f"command -v {command} >/dev/null",
+            )
         if present.returncode:
             failures.append(f"required device command `{command}`: not found")
 
     env_path = "/proc/1/root/var/lib/servicergrd/env.conf"
     backup_path = f"{env_path}.openvega-backup"
-    environment = run(
-        adb, endpoint, "shell", helper, "/bin/sh", "-c",
-        f"if test -e {env_path}; then sha256sum {env_path}; else echo MISSING; fi; "
-        f"if test -e {backup_path}; then echo BACKUP_EXISTS; fi",
-    )
+    if direct:
+        environment = _root_run(adb, endpoint, helper, "/usr/bin/test", "-e", env_path)
+        if environment.returncode == 0:
+            environment = _root_run(adb, endpoint, helper, "/usr/bin/sha256sum", env_path)
+        else:
+            environment = subprocess.CompletedProcess(environment.args, 0, "MISSING\n", "")
+        if _root_run(adb, endpoint, helper, "/usr/bin/test", "-e", backup_path).returncode == 0:
+            environment.stdout += "BACKUP_EXISTS\n"
+    else:
+        environment = run(
+            adb, endpoint, "shell", helper, "/bin/sh", "-c",
+            f"if test -e {env_path}; then sha256sum {env_path}; else echo MISSING; fi; "
+            f"if test -e {backup_path}; then echo BACKUP_EXISTS; fi",
+        )
     if environment.returncode:
         failures.append(f"existing root persistence: {_result_detail(environment)}")
     else:

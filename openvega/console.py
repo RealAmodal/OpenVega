@@ -450,6 +450,8 @@ def main(argv: list[str] | None = None) -> int:
         for note in state.compatibility_notes:
             print(f"  - {note}")
         print(f"  - VERSION_NUMBER: {state.profile.version_number}")
+        if state.model_id == "AFTCR001":
+            print('  Note: Not enabling "Developer Mode survives factory reset" on this device (it may break USB peripherals).')
         print("Continuing may fail, and incompatible persistence could prevent normal startup.")
         if not sys.stdin.isatty() or not confirm("Try this unverified device anyway?"):
             return 0

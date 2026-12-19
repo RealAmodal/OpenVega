@@ -89,6 +89,7 @@ class PayloadIntegrityTests(unittest.TestCase):
         self.assertIn("FOS_FLAGS_NEW=$((FOS_FLAGS | 1))", installer)
         self.assertIn("idme print fos_flags", installer)
         self.assertIn('test "$((FOS_FLAGS_VERIFY))" -eq "$FOS_FLAGS_NEW"', installer)
+        self.assertIn('PRODUCT_MODEL="?AFTCR001"?$\' /etc/platform-info; then\n    FOS_REPORT=skipped', installer)
 
     def test_root_install_applies_visible_markers_without_menu_toggles(self) -> None:
         installer = (ROOT / "rootchain/install_persistence.py").read_text(encoding="utf-8")
