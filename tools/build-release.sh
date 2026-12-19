@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-VERSION="${1:-0.1.0}"
+VERSION="${1:-0.1.1}"
 PACKAGE="OpenVega-${VERSION}"
 OUTPUT="${2:-${ROOT}/dist/${PACKAGE}.zip}"
 case "${VERSION}" in

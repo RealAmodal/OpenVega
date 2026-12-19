@@ -88,6 +88,17 @@ class RootChainProbeTests(unittest.TestCase):
         _verify_persistence_contract(Path("adb"), "TESTVDA0001")
 
     @patch("openvega.rootchain._adb")
+    def test_persistence_contract_retries_systemctl_as_root(self, adb):
+        header = [127, 69, 76, 70, 1, 1, 1, 0] + [0] * 10 + [40, 0]
+        adb.side_effect = [
+            RootChainError("System has not been booted with systemd"),
+            "EnvironmentFile=-/var/lib/servicergrd/env.conf\n",
+            " ".join(str(value) for value in header) + "\n",
+        ]
+        _verify_persistence_contract(Path("adb"), "TESTVDA0001")
+        self.assertEqual(adb.call_args_list[1].args[3], RUNTIME_ROOT_HELPER)
+
+    @patch("openvega.rootchain._adb")
     def test_unverified_persistence_contract_rejects_missing_environment_file(self, adb):
         adb.return_value = "[Service]\nExecStart=/usr/bin/servicergrd\n"
         with self.assertRaisesRegex(RootChainError, "environment file"):

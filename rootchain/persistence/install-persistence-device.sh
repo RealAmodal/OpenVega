@@ -76,6 +76,9 @@ test "$(sha256sum "$SOURCE_PROTECTION" | awk '{print $1}')" = 614699ee39878f1a9b
 test "$(sha256sum "$SOURCE_NETWORK" | awk '{print $1}')" = 2a0908f08d03bf31b5ce61b85f6b0a04ee6b328f138c5d0785afb437efa49337
 test "$(sha256sum "$SOURCE_RECOVERY_USB" | awk '{print $1}')" = 95eef354ed05aa1b531c5fdc15678445040c24659d787b41d63597ed949c4132
 
+if grep -Eq '^PRODUCT_MODEL="?AFTCR001"?$' /etc/platform-info; then
+    FOS_REPORT=skipped
+else
 test -x /usr/bin/idme
 FOS_FLAGS=$(/usr/bin/idme print fos_flags | tr -d '[:space:]')
 case "$FOS_FLAGS" in
@@ -88,6 +91,8 @@ if test "$FOS_FLAGS_NEW" -ne "$((FOS_FLAGS))"; then
 fi
 FOS_FLAGS_VERIFY=$(/usr/bin/idme print fos_flags | tr -d '[:space:]')
 test "$((FOS_FLAGS_VERIFY))" -eq "$FOS_FLAGS_NEW"
+FOS_REPORT=$(printf '0x%x' "$FOS_FLAGS_NEW")
+fi
 
 install -d -o root -g root -m 0755 "$DEST_DIR" /var/lib/developer
 setfattr -n security.SMACK64 -v _ "$DEST_DIR"
@@ -173,4 +178,4 @@ test "$(sha256sum "$DEST_DEVELOPER" | awk '{print $1}')" = da6a2383cdec881039e2b
 test "$(sha256sum "$DEST_PROTECTION" | awk '{print $1}')" = 614699ee39878f1a9b0e0adbe847c4354e6e7a29bfdc2c2e984025642c5b3422
 test "$(sha256sum "$DEST_NETWORK" | awk '{print $1}')" = 2a0908f08d03bf31b5ce61b85f6b0a04ee6b328f138c5d0785afb437efa49337
 test "$(sha256sum "$DEST_RECOVERY_USB" | awk '{print $1}')" = 95eef354ed05aa1b531c5fdc15678445040c24659d787b41d63597ed949c4132
-printf 'OPENVEGA_PERSISTENCE_INSTALLED action=no-reboot hashes=verified fos_flags=%s recovery=%s\n' "$(printf '0x%x' "$FOS_FLAGS_NEW")" "$RECOVERY_MODE"
+printf 'OPENVEGA_PERSISTENCE_INSTALLED action=no-reboot hashes=verified fos_flags=%s recovery=%s\n' "$FOS_REPORT" "$RECOVERY_MODE"

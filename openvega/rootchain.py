@@ -360,15 +360,11 @@ def run_root_chain(
 
 
 def _verify_persistence_contract(adb: Path, endpoint: str) -> None:
-    unit = _adb(
-        adb,
-        endpoint,
-        "shell",
-        "systemctl",
-        "cat",
-        "service-registrar.service",
-        timeout=15,
-    )
+    command = ("systemctl", "cat", "service-registrar.service")
+    try:
+        unit = _adb(adb, endpoint, "shell", *command, timeout=15)
+    except RootChainError:
+        unit = _adb(adb, endpoint, "shell", RUNTIME_ROOT_HELPER, *command, timeout=15)
     if not re.search(
         r"^EnvironmentFile=-?/var/lib/servicergrd/env\.conf$",
         unit,
