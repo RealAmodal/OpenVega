@@ -32,10 +32,6 @@ Currently Linux only.
 
 <br clear="right">
 
-### ESP32-S3 support
-
-One board as USB keyboard, Ethernet adapter and Bluetooth remote. It can also pose as a newly plugged-in adapter in one click, which seems to be a more reliable way to get a stick to repeat its network requests.
-
 ## Progress
 
 ![Progress flowchart: kept offline or updated](docs/images/flowchart.png)
@@ -77,8 +73,6 @@ Android and untethered boot are unfinished only because development time went in
 - Untethered boot for Custom OS
 - Windows, Mac, Android app
 - Wiki and documentation
-- Standalone ESP32-S3, with captive portal as on-device UI
-- Test harness for AI agents: logs every step and the resulting device state, so a working Setup Bypass run can be repeated
 
 ## For developers
 
@@ -91,6 +85,6 @@ Android and untethered boot are unfinished only because development time went in
 
 - **Webview RCE:** from a more privileged webview. Around 13 candidate apps across 70N and 20N, 3 confirmed to load forged pages
 - **Newer package (4K Select):** Settings or Developer Options from a later firmware, still signed by Amazon. The Appstore could install it, but errors on 70N without an Amazon login (MAP tokens). Logging in over a filtered WAN, with OTA blocked, hasn't been tried yet
-- **Newer OTA:** the signature and version checks pass on any official OTA above the installed firmware. The ceiling is 536N, the last one before the patch. Amazon's update server skips straight past it
+- **Newer OTA:** manually install a slightly newer official firmware, which passes the signature check. Amazon's regular OTA updates go straight to the latest version
 
 **Pinned, not forgeable:** login (device registration) and OTA clients
