@@ -1,0 +1,5 @@
+setup-bypass-menu
+setup-bypass-turnstile
+developer-mode
+f-key-shortcuts
+home-cards

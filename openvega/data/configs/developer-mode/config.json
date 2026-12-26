@@ -1,0 +1,32 @@
+{
+  "name": "Developer Mode bypass",
+  "tool": {
+    "icon": "shell",
+    "default": true,
+    "help": "Turn on Developer Mode",
+    "until": {
+      "Developer Mode": "On"
+    }
+  },
+  "fits": {
+    "AFTCR001": [
+      "505N-536N"
+    ],
+    "AFTCL001": [
+      "505N-536N"
+    ],
+    "AFTCA002": [
+      "505N-536N"
+    ]
+  },
+  "arcus": {
+    "albp25g6": {
+      "DeveloperMode": true,
+      "DeepSleep": false,
+      "AllowListURL": "https://d2n6s9c0ek2zo3.cloudfront.net"
+    },
+    "aaaju865": {
+      "DeveloperModeNewExperience": false
+    }
+  }
+}

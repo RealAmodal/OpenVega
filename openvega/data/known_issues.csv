@@ -1,0 +1,3 @@
+what,firmware,note
+Patched,534N-,Not supported yet
+USB bug,20N,A USB bug on 20N stops ADB from connecting

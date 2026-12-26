@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- openvega/logo/OpenVega-Circle.svg, as Android draws it -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="576" android:viewportHeight="576">
+    <group android:translateX="134" android:translateY="150" android:scaleX="0.535" android:scaleY="0.535">
+        <path android:pathData="M112,144 L260.5,376.875" android:strokeColor="#fff" android:strokeWidth="50"/>
+        <path android:pathData="M464,144 L315.5,376.875" android:strokeWidth="50">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="464" android:startY="144" android:endX="288" android:endY="420">
+                    <item android:offset="0.175" android:color="#00ffffff"/>
+                    <item android:offset="0.29" android:color="#18ffffff"/>
+                    <item android:offset="0.47" android:color="#49ffffff"/>
+                    <item android:offset="0.64" android:color="#6bffffff"/>
+                    <item android:offset="0.795" android:color="#77ffffff"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M56,144 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0" android:fillColor="#fff"/>
+        <path android:pathData="M408,144 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0" android:fillColor="#fff"/>
+        <path android:pathData="M235,420 a53,53 0 1,0 106,0 a53,53 0 1,0 -106,0" android:strokeColor="#fff" android:strokeWidth="30"/>
+    </group>
+</vector>

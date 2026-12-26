@@ -1,0 +1,181 @@
+{
+  "name": "Home cards",
+  "fits": {
+    "AFTCA002": [
+      "70N"
+    ]
+  },
+  "home": [
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.navmenuscreen@1",
+      "ref": "[reftype=mb/screen,refid=HOME_DEFAULT]",
+      "text": "Home",
+      "strips": [
+        "[reftype=bc,refid=OPENVEGA_${version}_ROW]"
+      ],
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.channel@2",
+      "ref": "[reftype=bc,refid=OPENVEGA_${version}_ROW]",
+      "text": "OpenVega",
+      "refs": [
+        "[reftype=spc,refid=OPENVEGA_${version}_SETTINGS]",
+        "[reftype=spc,refid=OPENVEGA_${version}_NETWORK]",
+        "[reftype=spc,refid=OPENVEGA_${version}_MY_FIRE_TV]",
+        "[reftype=spc,refid=OPENVEGA_${version}_APPLICATIONS]",
+        "[reftype=spc,refid=OPENVEGA_${version}_QUICK_MENU]",
+        "[reftype=spc,refid=OPENVEGA_${version}_AV_SYNC]"
+      ],
+      "isGrid": false,
+      "aspectRatioOverride": 1.78,
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.referenceitem@3",
+      "ref": "[reftype=spc,refid=OPENVEGA_${version}_SETTINGS]",
+      "text": "Settings",
+      "headerText": "OpenVega",
+      "description": "",
+      "referencedType": "external",
+      "triggers": {
+        "select": {
+          "activity": {
+            "uri": "orpheus://com.amazon.smplighthouse.launcher.main/home?nav=l_settings"
+          }
+        }
+      },
+      "qualifiedImage": {
+        "baseUrl": "https://www.amazon.com/openvega/home/${version}/settings.png",
+        "width": 640,
+        "height": 360,
+        "isMsa": false
+      },
+      "backgroundImage": "https://www.amazon.com/openvega/home/${version}/settings.png",
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.referenceitem@3",
+      "ref": "[reftype=spc,refid=OPENVEGA_${version}_NETWORK]",
+      "text": "Network",
+      "headerText": "OpenVega",
+      "description": "",
+      "referencedType": "external",
+      "triggers": {
+        "select": {
+          "activity": {
+            "uri": "orpheus://com.amazon.vegatvsettings.main?Network"
+          }
+        }
+      },
+      "qualifiedImage": {
+        "baseUrl": "https://www.amazon.com/openvega/home/${version}/network.png",
+        "width": 640,
+        "height": 360,
+        "isMsa": false
+      },
+      "backgroundImage": "https://www.amazon.com/openvega/home/${version}/network.png",
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.referenceitem@3",
+      "ref": "[reftype=spc,refid=OPENVEGA_${version}_MY_FIRE_TV]",
+      "text": "My Fire TV",
+      "headerText": "OpenVega",
+      "description": "",
+      "referencedType": "external",
+      "triggers": {
+        "select": {
+          "activity": {
+            "uri": "orpheus://com.amazon.vegatvsettings.main?MyFireTv"
+          }
+        }
+      },
+      "qualifiedImage": {
+        "baseUrl": "https://www.amazon.com/openvega/home/${version}/my-fire-tv.png",
+        "width": 640,
+        "height": 360,
+        "isMsa": false
+      },
+      "backgroundImage": "https://www.amazon.com/openvega/home/${version}/my-fire-tv.png",
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.referenceitem@3",
+      "ref": "[reftype=spc,refid=OPENVEGA_${version}_APPLICATIONS]",
+      "text": "Applications",
+      "headerText": "OpenVega",
+      "description": "",
+      "referencedType": "external",
+      "triggers": {
+        "select": {
+          "activity": {
+            "uri": "orpheus://com.amazon.vegatvsettings.main?Applications"
+          }
+        }
+      },
+      "qualifiedImage": {
+        "baseUrl": "https://www.amazon.com/openvega/home/${version}/applications.png",
+        "width": 640,
+        "height": 360,
+        "isMsa": false
+      },
+      "backgroundImage": "https://www.amazon.com/openvega/home/${version}/applications.png",
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.referenceitem@3",
+      "ref": "[reftype=spc,refid=OPENVEGA_${version}_QUICK_MENU]",
+      "text": "Quick menu",
+      "headerText": "OpenVega",
+      "description": "",
+      "referencedType": "external",
+      "triggers": {
+        "select": {
+          "activity": {
+            "uri": "orpheus://com.amazon.vegatvsettings.main?HUD"
+          }
+        }
+      },
+      "qualifiedImage": {
+        "baseUrl": "https://www.amazon.com/openvega/home/${version}/quick-menu.png",
+        "width": 640,
+        "height": 360,
+        "isMsa": false
+      },
+      "backgroundImage": "https://www.amazon.com/openvega/home/${version}/quick-menu.png",
+      "ttl": 0
+    },
+    {
+      "_t": "raw",
+      "type": "com.amazon.mediabrowse.referenceitem@3",
+      "ref": "[reftype=spc,refid=OPENVEGA_${version}_AV_SYNC]",
+      "text": "AV sync test",
+      "headerText": "OpenVega",
+      "description": "",
+      "referencedType": "external",
+      "triggers": {
+        "select": {
+          "activity": {
+            "uri": "orpheus://com.amazon.settings.avsync.main"
+          }
+        }
+      },
+      "qualifiedImage": {
+        "baseUrl": "https://www.amazon.com/openvega/home/${version}/av-sync.png",
+        "width": 640,
+        "height": 360,
+        "isMsa": false
+      },
+      "backgroundImage": "https://www.amazon.com/openvega/home/${version}/av-sync.png",
+      "ttl": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What OpenVega can use. Plugging one in opens it, and allows it at the same time. -->
+<resources>
+    <usb-device vendor-id="6790" product-id="21971"/> <!-- 1a86:55d3, the ESP32-S3's COM port -->
+    <usb-device vendor-id="2965" product-id="6032"/> <!-- 0b95:1790, ASIX AX88179 -->
+</resources>

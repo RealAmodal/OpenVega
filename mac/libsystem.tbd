@@ -1,0 +1,8 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-macos, arm64-macos ]
+install-name:    '/usr/lib/libSystem.B.dylib'
+exports:
+  - targets:         [ x86_64-macos, arm64-macos ]
+    symbols:         [ __NSGetExecutablePath, _realpath, _strrchr, _snprintf, _setenv, _dlopen, _dlsym, _dlerror, _puts, dyld_stub_binder ]
+...

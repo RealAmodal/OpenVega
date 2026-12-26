@@ -1,0 +1,22 @@
+{
+  "name": "Setup Bypass (Bind Home to TV Remote 'Menu')",
+  "tool": {
+    "icon": "unlock",
+    "about": "Open Settings before sign-in",
+    "restart": "New Network + Advance Time",
+    "use": "Press Menu on the remote.",
+    "hint": "Restarting the Fire Stick may help."
+  },
+  "fits": {
+    "AFTCA002": [
+      "70N"
+    ]
+  },
+  "binds": [
+    {
+      "key": "MENU",
+      "name": "Settings/Home",
+      "opens": "orpheus://com.amazon.smplighthouse.launcher.main/home?nav=l_settings"
+    }
+  ]
+}

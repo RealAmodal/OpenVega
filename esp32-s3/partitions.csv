@@ -1,0 +1,3 @@
+# What the board remembers comes last, after everything openvega-esp32-s3.bin fills, so new firmware does not wipe it
+factory,  app,  factory, 0x10000,  0x180000,
+nvs,      data, nvs, 0x190000, 0x6000,

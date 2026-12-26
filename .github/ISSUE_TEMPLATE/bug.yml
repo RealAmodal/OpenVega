@@ -1,0 +1,30 @@
+name: Something went wrong
+description: Report a problem with OpenVega
+body:
+  - type: input
+    id: version
+    attributes:
+      label: OpenVega version
+  - type: input
+    id: os
+    attributes:
+      label: Computer
+  - type: input
+    id: model
+    attributes:
+      label: Fire TV Stick model
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: In OpenVega, open Settings, then Errors, click Export log, and drag the file here.

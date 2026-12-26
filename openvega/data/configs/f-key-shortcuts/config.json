@@ -1,0 +1,40 @@
+{
+  "name": "F-key shortcuts",
+  "fits": {
+    "AFTCA002": [
+      "70N"
+    ]
+  },
+  "binds": [
+    {
+      "key": "F1",
+      "name": "Settings/Home",
+      "opens": "orpheus://com.amazon.smplighthouse.launcher.main/home?nav=l_settings"
+    },
+    {
+      "key": "F2",
+      "name": "Network",
+      "opens": "orpheus://com.amazon.vegatvsettings.main?Network"
+    },
+    {
+      "key": "F3",
+      "name": "My Fire TV",
+      "opens": "orpheus://com.amazon.vegatvsettings.main?MyFireTv"
+    },
+    {
+      "key": "F4",
+      "name": "Applications",
+      "opens": "orpheus://com.amazon.vegatvsettings.main?Applications"
+    },
+    {
+      "key": "F5",
+      "name": "Quick menu",
+      "opens": "orpheus://com.amazon.vegatvsettings.main?HUD"
+    },
+    {
+      "key": "F6",
+      "name": "Home",
+      "opens": "orpheus://com.amazon.smplighthouse.launcher.main"
+    }
+  ]
+}

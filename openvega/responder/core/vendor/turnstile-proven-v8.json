@@ -1,0 +1,47 @@
+{
+  "arcus": {
+    "an10xxl8": {
+      "enabled": true,
+      "mode": "configuration",
+      "entity_tag": "turnstile-factory-main-v8-000000",
+      "body": {
+        "vendors": [
+          {
+            "name": "yactiles",
+            "api_key": "0987654321",
+            "pin_exchange": false,
+            "approved_endpoints": [
+              "/FireTV/app/{app_id}",
+              "/FireTV/app/com.amazon.vegatvsettings",
+              "/FireTV/app/com.amazon.vegatvsettings.main",
+              "/v1/FireTV/app/",
+              "/FireTV/shortcut/{shortcut_launch_action}",
+              "/FireTV/shortcut/settings",
+              "/v1/FireTV/shortcut/",
+              "/v1/FireTV/shortcut/com.amazon.vegatvsettings.main%3Fx%3Dcom.amazon.tv.turnstileui.main",
+              "/v1/FireTV/shortcut/com.amazon.vegatvsettings.main?x=com.amazon.tv.turnstileui.main",
+              "com.amazon.vegatvsettings.main%3Fx%3Dcom.amazon.tv.turnstileui.main",
+              "com.amazon.vegatvsettings.main?x=com.amazon.tv.turnstileui.main",
+              "v1",
+              "/v1",
+              "FireTV",
+              "/FireTV",
+              "shortcut",
+              "/shortcut",
+              "/v1/FireTV/shortcut",
+              "v1/FireTV/shortcut",
+              "/FireTV/shortcut",
+              "FireTV/shortcut",
+              "/FireTV/intent",
+              "/v1/FireTV/intent"
+            ]
+          }
+        ],
+        "defaultPrivateKey": "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC5sczQnjpsO4gNBLIlun/8lgy0xmcZRrqSM5qWlAqaLuSpStG3UnxtL5dLykgguUgrW6GfOifYb08vAtDqNng2dOX5U+dgq8/DwD/BYyLjtyN0QMSkTA/4ELsKgeUoOmp8aOscSJZQ2NRZ/zZd86oxX3LTOzSAkyRNjved0XkRrAK+XnYEmqjwfGIOciLJP3sxs0UQqYnjq5ScihSX59+1Mqrga4EWXUmrZSzySSMzj6Za2ap3nj4HO69xFoedhfa3HNWcKzxBnH+wapmj9HXXoyIn5JRb3efGbvLVKxJAONUPZT0ux6zQFFiZJ2TZgATQ/YSie7QolDa+GYCXEkb/AgMBAAECggEACCIkBO0xROVUn7FZdjKVgYQ2+UIJaP+Ck33EIx1H25n7NPkMd3ma7pNbjpvFDf3fjdqdGSLMdPvnHXmDmgaZvFThb8q/gynzVzEX+cn0UMIIQQLHOiUEvApLjvnChkEMwfc8eQgq4U6l+m0lvfa6uR/joSHiOlF3kRgWe2id42qwoBfYX6ttpi+zIxCmGJ4+TvJupqfmZPgKr+7TfIijGv+Te6qGs1+QA8dPsi48OJ6gLTIbY2a4HsMSxAnZmEo/wP/z7CKIAu6OO/PMEBRjmNeyPtgm8m+FS46pkpn6mz1UX4XycpwngEtrc7k68bMqe7vuKgkSljIm1DmicI50KQKBgQDw9Cs8aIUwT2SW/o2XYNgQSmWR6pAWPtBYX1FSIznR+WTVFiqLxu4jiwzyKRnNopoVnA83Vxoe/7G9t5y11i4hvklR2JcZjWY6xDvU5mqvAyLqR2oUVeU2wXOnXifMUjPF5CCotqtrmFNHmjEEC2vCelsWo9xRjz3N6idJlq5MWQKBgQDFSkUFH8fDqqYlKG/sXuAtkryLrW4gZzyQkGI8pipcyEYCzk+NMrGZrVvMmdW2yeqRyWxD0I3LsIYEiDyJ7eJUTZ7yvpaqCuRW+0B4UkzCe+p419Y+VQj9zJO93P0wr0kBtyrl1/kbUc18RTjwN7Tn9dV+/K8ddUlMHzhMTJtjFwKBgQCX28tEDzuh7ueeol/qgAasfbb197dHzd7RU4GVGs5eH6gFBCtcXMvJauGF3ZF9oHUsGWcdoa+8ybnjr8z8bTg13A+pna/dUtiTQQnUbEPgeUGQFeItXtVPZSzW1uiORWCL3/MVYcs3zJDwF6W8vtXzg9nUswEwBe8Vz/Vi06yWQQKBgFkajQeebduKVBWOKNaJlxgeILe48XcDCVCFVUjtB072SOB1i2pLDflJWZ+TjvlKQn3ridEq/Q+Uv0KGwUjOPp0ynWom9+b+mlhKi7iL+w0PaDuBx8pJH5F49vUWPOfjEscKkf5Sx7g1/ud0YB3mGvd0iSMcPn7AfQU7SHL1WmyrAoGAamvajs0a0hdr5Th/im831pifyJDAnR+Q5+MGaC59/gVR/+fo0jLNcSsC0L4oECZE45TpOvx94tOuE6KXLuRnY0kVDGOZIVaaj0twt6CAkEFKTVQ3KckU5ykoyGRTVNR6FVgfMDy7TDldpNMqVAjD/1W8GLK8VhniZhq7OK/a6z0=",
+        "defaultCertificate": "-----BEGIN CERTIFICATE-----\nMIIDTTCCAjWgAwIBAgIUCJvSmCHYYsnt1yiMN9smeJ7Q7Z8wDQYJKoZIhvcNAQEL\nBQAwHzEdMBsGA1UEAwwUZmlyZXR2LXR1cm5zdGlsZS1sYWIwHhcNMjYxMjA1MTEz\nOTA5WhcNMjYxMjA3MTEzOTA5WjAfMR0wGwYDVQQDDBRmaXJldHYtdHVybnN0aWxl\nLWxhYjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALmxzNCeOmw7iA0E\nsiW6f/yWDLTGZxlGupIzmpaUCpou5KlK0bdSfG0vl0vKSCC5SCtboZ86J9hvTy8C\n0Oo2eDZ05flT52Crz8PAP8FjIuO3I3RAxKRMD/gQuwqB5Sg6anxo6xxIllDY1Fn/\nNl3zqjFfctM7NICTJE2O953ReRGsAr5edgSaqPB8Yg5yIsk/ezGzRRCpieOrlJyK\nFJfn37UyquBrgRZdSatlLPJJIzOPplrZqneePgc7r3EWh52F9rcc1ZwrPEGcf7Bq\nmaP0ddejIifklFvd58Zu8tUrEkA41Q9lPS7HrNAUWJknZNmABND9hKJ7tCiUNr4Z\ngJcSRv8CAwEAAaOBgDB+MB0GA1UdDgQWBBQn8+F+9bA+V2Tr0rr54ZNLNu5OIDAf\nBgNVHSMEGDAWgBQn8+F+9bA+V2Tr0rr54ZNLNu5OIDAPBgNVHRMBAf8EBTADAQH/\nMCsGA1UdEQQkMCKHBApNAIWCGmZpcmVzdGljay00NjljMTBkZTZhNjMwYTI4MA0G\nCSqGSIb3DQEBCwUAA4IBAQBWIo7WEt3K7cGML0gjAiQioVOnhDZ8zxubHsur3/dQ\n+1gq7oatl3w1tkctc7mxeyrFtxDivd14bypu8uNvj/t+NnEadqX84TVfoPFt1iRo\nV1qk3YHqF2KoPyoobgGpeo2YUZ0XlSd/+Lweu+a+He52G6jFvx0AoYkZQ06pNpuB\npftIZbRuMWIrzTaPiJX/LYqXMsRSRir8LkJWnLEeEMwLaW1SsBdNPKUB2J6XQTk+\nwq6B4bFPSJacbNdxxOjNZ14TrzMWXJVkYyZO3zWojZOGQa0NnQFvDYTHciP4tX/X\nxz01DfSDekailTsQ/cv3nJTp6GWjkHu2wZ7AHvpaU1On\n-----END CERTIFICATE-----\n",
+        "defaultCertificateChain": "-----BEGIN CERTIFICATE-----\nMIIDTTCCAjWgAwIBAgIUCJvSmCHYYsnt1yiMN9smeJ7Q7Z8wDQYJKoZIhvcNAQEL\nBQAwHzEdMBsGA1UEAwwUZmlyZXR2LXR1cm5zdGlsZS1sYWIwHhcNMjYxMjA1MTEz\nOTA5WhcNMjYxMjA3MTEzOTA5WjAfMR0wGwYDVQQDDBRmaXJldHYtdHVybnN0aWxl\nLWxhYjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALmxzNCeOmw7iA0E\nsiW6f/yWDLTGZxlGupIzmpaUCpou5KlK0bdSfG0vl0vKSCC5SCtboZ86J9hvTy8C\n0Oo2eDZ05flT52Crz8PAP8FjIuO3I3RAxKRMD/gQuwqB5Sg6anxo6xxIllDY1Fn/\nNl3zqjFfctM7NICTJE2O953ReRGsAr5edgSaqPB8Yg5yIsk/ezGzRRCpieOrlJyK\nFJfn37UyquBrgRZdSatlLPJJIzOPplrZqneePgc7r3EWh52F9rcc1ZwrPEGcf7Bq\nmaP0ddejIifklFvd58Zu8tUrEkA41Q9lPS7HrNAUWJknZNmABND9hKJ7tCiUNr4Z\ngJcSRv8CAwEAAaOBgDB+MB0GA1UdDgQWBBQn8+F+9bA+V2Tr0rr54ZNLNu5OIDAf\nBgNVHSMEGDAWgBQn8+F+9bA+V2Tr0rr54ZNLNu5OIDAPBgNVHRMBAf8EBTADAQH/\nMCsGA1UdEQQkMCKHBApNAIWCGmZpcmVzdGljay00NjljMTBkZTZhNjMwYTI4MA0G\nCSqGSIb3DQEBCwUAA4IBAQBWIo7WEt3K7cGML0gjAiQioVOnhDZ8zxubHsur3/dQ\n+1gq7oatl3w1tkctc7mxeyrFtxDivd14bypu8uNvj/t+NnEadqX84TVfoPFt1iRo\nV1qk3YHqF2KoPyoobgGpeo2YUZ0XlSd/+Lweu+a+He52G6jFvx0AoYkZQ06pNpuB\npftIZbRuMWIrzTaPiJX/LYqXMsRSRir8LkJWnLEeEMwLaW1SsBdNPKUB2J6XQTk+\nwq6B4bFPSJacbNdxxOjNZ14TrzMWXJVkYyZO3zWojZOGQa0NnQFvDYTHciP4tX/X\nxz01DfSDekailTsQ/cv3nJTp6GWjkHu2wZ7AHvpaU1On\n-----END CERTIFICATE-----\n"
+      }
+    }
+  },
+  "routes": {}
+}

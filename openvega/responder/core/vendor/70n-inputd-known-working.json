@@ -1,0 +1,1759 @@
+{
+  "schema": "fireescape-response-overrides-v1",
+  "revision": 4,
+  "updated_at": "2026-12-12T18:50:00+11:00",
+  "arcus": {
+    "arn:aws:remote-config:us-west-2:148732287600:appConfig:aizz6oj8": {
+      "enabled": true,
+      "mode": "configuration",
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "version": 31,
+        "application_configs": [
+          {
+            "application": "hulu",
+            "intent_uri": "amzns://apps/android?asin=B00F4A1GN6&clickStreamReftag=r_btn_app_11",
+            "package": "com.hulu.plus",
+            "metric_key": "Hulu"
+          },
+          {
+            "application": "ctv",
+            "intent_uri": "amzns://apps/android?asin=B07DPRZ7NH&clickStreamReftag=r_btn_app_5",
+            "package": "ca.bellmedia.ctv",
+            "metric_key": "CTV"
+          },
+          {
+            "application": "crave",
+            "intent_uri": "amzns://apps/android?asin=B0789RWQK1&clickStreamReftag=r_btn_app_6",
+            "package": "ca.bellmedia.cravetv",
+            "metric_key": "Crave"
+          },
+          {
+            "application": "zee5",
+            "intent_uri": "amzns://apps/android?asin=B079PZHHBS&clickStreamReftag=r_btn_app_7",
+            "package": "com.zee5.amazon",
+            "metric_key": "Zee5"
+          },
+          {
+            "application": "sony",
+            "intent_uri": "amzns://apps/android?asin=B06XP3HSPW&clickStreamReftag=r_btn_app_8",
+            "package": "com.onemainstream.sonyliv.android",
+            "metric_key": "SonyLiv"
+          },
+          {
+            "application": "tvnow",
+            "intent_uri": "amzns://apps/android?asin=B01MTVGZE1&clickStreamReftag=r_btn_app_9",
+            "package": "de.cbc.tvnow.firetv",
+            "metric_key": "TvNow"
+          },
+          {
+            "application": "dazn",
+            "intent_uri": "amzns://apps/android?asin=B01IPC7MBE&clickStreamReftag=r_btn_app_10",
+            "package": "com.dazn",
+            "metric_key": "DAZN"
+          },
+          {
+            "application": "livetv",
+            "intent_uri": "livetv://showLiveTVButtonContent",
+            "package": "com.amazon.tv.livetv",
+            "service": "com.amazon.tv.livetv.TuneService",
+            "metric_key": "LiveTv"
+          },
+          {
+            "application": "apps",
+            "intent_uri": "amzn://apps/android?a_lib",
+            "metric_key": "Apps"
+          },
+          {
+            "application": "amazonmusic",
+            "intent_uri": "amzns://apps/android?p=com.amazon.bueller.music",
+            "package": "com.amazon.bueller.music",
+            "metric_key": "Music"
+          },
+          {
+            "application": "primevideo",
+            "intent_uri": "orpheus://com.amazon.frenchpress.main",
+            "package": "com.amazon.frenchpress.main",
+            "metric_key": "PrimeVideo"
+          },
+          {
+            "application": "imdb",
+            "package": "com.imdb.mobile",
+            "intent_uri": "amzn://com.amazon.tv.launcher/navmenu?p=com.amazon.tv.launcher&pageType=subscription&ref=[reftype=browse/menu,refid=imdb_tv_root]",
+            "metric_key": "Imdb"
+          },
+          {
+            "application": "hbo",
+            "intent_uri_1": "amzns://apps/android?asin=B0089BPEZS&clickStreamReftag=r_btn_app_3",
+            "package_1": "com.HBO",
+            "intent_uri_2": "amzns://apps/android?asin=B00XZFCVK4&clickStreamReftag=r_btn_app_3",
+            "package_2": "com.hbo.hbonow",
+            "metric_key": "HBO"
+          },
+          {
+            "application": "psvue",
+            "package": "com.snei.vue.firetv",
+            "intent_uri": "amzn://apps/android?page=collection&asinList=B00ODC5N80,B00F4A1GN6,B07XF2P9KR,B07BKPFXTJ&title=Live",
+            "metric_key": "PlayStationVue"
+          },
+          {
+            "application": "netflix",
+            "intent_uri": "amzns://apps/android?asin=B00OGRMULA&clickStreamReftag=r_btn_app_1",
+            "package": "com.netflix.ninja",
+            "metric_key": "Netflix"
+          },
+          {
+            "application": "disney",
+            "intent_uri": "amzns://apps/android?asin=B07Y8SJGCV&clickStreamReftag=r_btn_app_12",
+            "package": "com.disney.disneyplus",
+            "metric_key": "Disney"
+          },
+          {
+            "application": "explorefvp",
+            "intent_uri": "amzns://apps/android?asin=B08CH5D716&clickStreamReftag=r_btn_app_13",
+            "package": "uk.co.freeview.firetv.explore",
+            "metric_key": "ExploreFVP"
+          },
+          {
+            "application": "silk",
+            "intent_uri": "amzns://apps/android?p=com.amazon.cloud9",
+            "package": "com.amazon.cloud9",
+            "metric_key": "Internet"
+          },
+          {
+            "application": "download",
+            "intent_action": "com.amazon.tv.launcher.ui.DownloadLauncher",
+            "package": "com.amazon.tv.launcher",
+            "metric_key": "DownloadLauncher",
+            "foreground_relaunch": "true"
+          },
+          {
+            "application": "abema",
+            "intent_uri": "amzns://apps/android?asin=B01M5DGW0G&clickStreamReftag=r_btn_app_85",
+            "package": "com.abema",
+            "metric_key": "ABEMA"
+          },
+          {
+            "application": "comingsoon",
+            "intent_uri": "com.amazon.tv.keypolicymanager.comingsoon.ComingSoonActivity",
+            "package": "com.amazon.tv.keypolicymanager",
+            "metric_key": "ComingSoon"
+          },
+          {
+            "application": "peacock",
+            "intent_uri": "amzns://apps/android?asin=B08BG9MPT9&clickStreamReftag=r_btn_app_77",
+            "package": "com.peacock.peacockfiretv",
+            "metric_key": "peacock"
+          },
+          {
+            "application": "directv",
+            "intent_uri": "amzns://apps/android?asin=B01J62Q632&clickStreamReftag=r_btn_app_88",
+            "package": "com.att.tv",
+            "metric_key": "DIRECTV"
+          },
+          {
+            "application": "tver",
+            "intent_uri": "amzns://apps/android?asin=B07PY2LDRK&clickStreamReftag=r_btn_app_99",
+            "package": "jp.co.tver.tvapp",
+            "metric_key": "TVer"
+          },
+          {
+            "application": "unext",
+            "intent_uri": "amzns://apps/android?asin=B01890I97S&clickStreamReftag=r_btn_app_22",
+            "package": "jp.unext.fire.player",
+            "metric_key": "Unext"
+          },
+          {
+            "application": "youtube",
+            "intent_uri": "amzns://apps/android?asin=B07T771SPH&clickStreamReftag=r_btn_app_33",
+            "package": "com.amazon.firetv.youtube",
+            "metric_key": "YouTube"
+          },
+          {
+            "application": "lab_settings_grid",
+            "intent_uri": "orpheus://com.amazon.smplighthouse.launcher.main/home?nav=l_settings",
+            "metric_key": "Lab70N_SettingsGrid",
+            "disable_ingress_flag": true
+          }
+        ]
+      }
+    },
+    "arn:aws:remote-config:us-west-2:148732287600:appConfig:amdytu4l": {
+      "enabled": true,
+      "mode": "configuration",
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "version": 21,
+        "remotesWithSkuids": [
+          {
+            "skuid": "0x000a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "psvue"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x000d",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "psvue"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0012",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "psvue"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0015",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0016",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x000b",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "ctv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "crave"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0022",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "ctv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "crave"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0023",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "ctv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "crave"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x000c",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "zee5"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "sony"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0011",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "zee5"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "sony"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0xF",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "livetv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0010",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "tvnow"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x000e",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "tvnow"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0013",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "tvnow"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x001a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0028",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "hbo"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x002e",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0024",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x011a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0035",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "livetv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "explorefvp"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x006e",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "apps"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "explorefvp"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x003c",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0047",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "imdb"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0048",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "disney"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0049",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "crave"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0037",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0038",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0039",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x003a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "apps"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0017",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "myfca"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x004e",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "myfca"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x004f",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "download"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x002c",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x006b",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0042",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "explorefvp"
+              },
+              {
+                "event": "KEYCODE_TV_TELETEXT",
+                "tag": "livetv"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x006c",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "explorefvp"
+              },
+              {
+                "event": "KEYCODE_TV_TELETEXT",
+                "tag": "livetv"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0044",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEYCODE_TV_TELETEXT",
+                "tag": "livetv"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0050",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "download"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0051",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "download"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "myfca"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0043",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "tvnow"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x003b",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "apps"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "silk"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x006d",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "silk"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0054",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0059",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0055",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "dazn"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "abema"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0056",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "abema"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0057",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "apps"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x005a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "abema"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0058",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0060",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "directv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "peacock"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x006a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "directv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "peacock"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0061",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "tver"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "abema"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x0062",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "tver"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "unext"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x021a",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "tver"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "unext"
+              },
+              {
+                "event": "KEYCODE_APP_6",
+                "tag": "hulu"
+              },
+              {
+                "event": "KEYCODE_APP_7",
+                "tag": "abema"
+              },
+              {
+                "event": "KEYCODE_APP_8",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_9",
+                "tag": "youtube"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x021b",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "youtube"
+              },
+              {
+                "event": "KEYCODE_APP_6",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_7",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x021c",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "youtube"
+              },
+              {
+                "event": "KEYCODE_APP_6",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_7",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x021f",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "youtube"
+              },
+              {
+                "event": "KEYCODE_APP_6",
+                "tag": "amazonmusic"
+              },
+              {
+                "event": "KEYCODE_APP_7",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x021e",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "disney"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "youtube"
+              },
+              {
+                "event": "KEYCODE_APP_6",
+                "tag": "explorefvp"
+              },
+              {
+                "event": "KEYCODE_APP_7",
+                "tag": "apps"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          },
+          {
+            "skuid": "0x021d",
+            "keyMap": [
+              {
+                "event": "KEYCODE_APP_1",
+                "tag": "netflix"
+              },
+              {
+                "event": "KEYCODE_APP_2",
+                "tag": "primevideo"
+              },
+              {
+                "event": "KEYCODE_APP_3",
+                "tag": "directv"
+              },
+              {
+                "event": "KEYCODE_APP_4",
+                "tag": "peacock"
+              },
+              {
+                "event": "KEY_MENU",
+                "tag": "lab_settings_grid"
+              }
+            ]
+          }
+        ],
+        "remoteWithSkuidDefaultKeyMap": [
+          {
+            "event": "KEYCODE_APP_1",
+            "tag": "netflix"
+          },
+          {
+            "event": "KEYCODE_APP_2",
+            "tag": "primevideo"
+          },
+          {
+            "event": "KEYCODE_APP_3",
+            "tag": "disney"
+          },
+          {
+            "event": "KEYCODE_APP_4",
+            "tag": "hulu"
+          },
+          {
+            "event": "KEY_MENU",
+            "tag": "lab_settings_grid"
+          }
+        ]
+      }
+    },
+    "*": {
+      "enabled": true,
+      "mode": "no_update",
+      "entity_tag": "70000000000000000000000000000002",
+      "status": 200,
+      "content_type": "application/json"
+    }
+  },
+  "routes": {}
+}

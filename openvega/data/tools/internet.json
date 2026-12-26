@@ -1,0 +1,7 @@
+{
+  "name": "Simulated internet connection",
+  "tool": {
+    "icon": "wifi",
+    "note": "If this Fire Stick says “Checking for updates”, don't worry: it isn't really online."
+  }
+}
