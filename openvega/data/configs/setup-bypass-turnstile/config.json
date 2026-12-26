@@ -1,0 +1,29 @@
+{
+  "name": "Setup Bypass (Dial + Turnstile)",
+  "tool": {
+    "icon": "unlock",
+    "about": "Open Settings before sign-in",
+    "use": "Settings opened.",
+    "failed": "Setup Bypass failed",
+    "sets": {
+      "Setup": "Settings reachable"
+    }
+  },
+  "fits": {
+    "AFTCR001": [
+      "15N"
+    ],
+    "AFTCL001": [
+      "20N"
+    ]
+  },
+  "posts": [
+    {
+      "name": "Open Settings",
+      "turnstile": {
+        "15N": "/v1/FireTV/shortcut/com.amazon.vegatvsettings.settingsGrid%3Fx%3Dcom.amazon.tv.turnstileui.main",
+        "20N": "/v1/FireTV/shortcut/com.amazon.smplighthouse.launcher.main%2Fhome%3Fnav%3Dl_settings"
+      }
+    }
+  ]
+}

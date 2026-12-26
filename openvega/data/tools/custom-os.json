@@ -1,0 +1,50 @@
+{
+  "name": "Custom OS (alpha)",
+  "tool": {
+    "not on": ["Android"],
+    "icon": "chip",
+    "note": "Boots from RAM. Nothing is flashed.",
+    "use": "Running from RAM. Reboot to return to Vega OS.",
+    "help": "Custom OS"
+  },
+  "fits": {
+    "AFTCA002": [
+      "515N",
+      "529N",
+      "532N",
+      "536N"
+    ]
+  },
+  "from": "https://github.com/RealAmodal/OpenVega-Custom-OS/releases/latest/download/",
+  "chainloaders": [
+    {
+      "firmware": [
+        "515N",
+        "529N",
+        "532N",
+        "536N"
+      ],
+      "tested": [
+        "532N"
+      ],
+      "name": "Chainloader",
+      "file": "OpenVega-Chainloader-261026-532N.zip",
+      "size": 234266,
+      "sha256": "7bfb0a705bfaac0358a727d42c7d13c258b05653d254be174a4da7f03f83a449"
+    }
+  ],
+  "images": [
+    {
+      "name": "Android 13 TV",
+      "file": "OpenVega-Android-13-TV.zip",
+      "size": 246866511,
+      "sha256": "b23f36a703fb30c26507cb495c575cccd20d1e262dc9e30654cbb6ae015d263c"
+    },
+    {
+      "name": "Linux",
+      "file": "OpenVega-Linux.zip",
+      "size": 11315128,
+      "sha256": "588b6188205f2219114a1ad43a724dee68004909198a7fc88f6115beb182f40a"
+    }
+  ]
+}

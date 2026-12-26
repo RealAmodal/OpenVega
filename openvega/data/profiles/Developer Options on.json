@@ -1,0 +1,26 @@
+{
+  "name": "Developer Options on",
+  "made_for": "20N, 15N",
+  "responses": {
+    "aaaju865": {
+      "status": 200,
+      "body": {
+        "DeveloperModeNewExperience": false
+      }
+    },
+    "albp25g6": {
+      "status": 200,
+      "body": {
+        "DeveloperMode": true,
+        "DeepSleep": false,
+        "AllowListURL": "https://d2n6s9c0ek2zo3.cloudfront.net/"
+      }
+    },
+    "d2n6s9c0ek2zo3.cloudfront.net /": {
+      "status": 200,
+      "body": {
+        "DeveloperMode": true
+      }
+    }
+  }
+}

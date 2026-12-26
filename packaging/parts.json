@@ -1,0 +1,26 @@
+{
+  "windows": {
+    "python": ["https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz", "51ce1061f62891598a63d3adefd55d4e6381ac82f2d2dbc7fe352511789831da"],
+    "PyQt5": ["https://files.pythonhosted.org/packages/4d/1b/c0a9b4321238320be6be27e88ebcd0c590156344a2191bc87f7be808db15/pyqt5-5.15.12-cp310-abi3-win_amd64.whl", "73d8f055b00c0d4f7b7293027f8d43891d5ecde595bf7cf16c6cd774715af93d"],
+    "Qt": ["https://files.pythonhosted.org/packages/37/97/5d3b222b924fa2ed4c2488925155cd0b03fd5d09ee1cfcf7c553c11c9f66/PyQt5_Qt5-5.15.2-py3-none-win_amd64.whl", "750b78e4dba6bdf1607febedc08738e318ea09e9b10aea9ff0d73073f11f6962"],
+    "sip": ["https://files.pythonhosted.org/packages/6e/e9/473e9d0be3bd2c766014c8072adabc16ff5ec3957dca0d7497218575c399/pyqt5_sip-12.20.2-cp312-cp312-win_amd64.whl", "3a6e205c517cd7b76eeed9f92ea67f06dce39157a15e247330542fdddabe1873"],
+    "pyserial": ["https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl", "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0"],
+    "adb": ["https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip", "03970b47fa3fa4115287c1ed1a47226bbee4d7af467abf42b31ddcdbac02722a"]
+  },
+  "mac-arm64": {
+    "python": ["https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz", "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255"],
+    "PyQt5": ["https://files.pythonhosted.org/packages/ea/6f/c9908e06d3691779c08907dd848225bd2a4d481c5d6854b83aca4c345355/pyqt5-5.15.12-cp310-abi3-macosx_11_0_arm64.whl", "a6897e67aea79202a134e970ebb36523eb98373a77b08b7ce2d716383c84c8a8"],
+    "Qt": ["https://files.pythonhosted.org/packages/1c/d0/fd4876b90bbadaa92444ff452ab78d9ba839014a6d303e77d29c0c591631/pyqt5_qt5-5.15.19-py3-none-macosx_11_0_arm64.whl", "66fa299dcdea1f430edbd6f6ca3dcb20430f19c508d13e3aa851d19034b7be7e"],
+    "sip": ["https://files.pythonhosted.org/packages/f9/4f/103ebb708eab27268be13a99e542012884bf2b108d51a559d38dc15c22dd/pyqt5_sip-12.20.2-cp312-cp312-macosx_10_9_universal2.whl", "57a8d7801c7af718bfe0be0ed6d24fad68d0f8ddca34004e0e91cf1eaba36821"],
+    "pyserial": ["https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl", "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0"],
+    "adb": ["https://dl.google.com/android/repository/platform-tools_r37.0.4-darwin.zip", "afc79bd65189cd57bbd55ee86cecbf5ceac7df986eb44c089fe20b2797112045"]
+  },
+  "mac-intel": {
+    "python": ["https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only_stripped.tar.gz", "c6383b7e07bfda82bde259e716b1a66b57e794601bc883c4a60a14d5685fa995"],
+    "PyQt5": ["https://files.pythonhosted.org/packages/1b/d2/a89a0e7d22ee103db643b546e9770edb84970e01d4181e9c279869431a9a/pyqt5-5.15.12-cp310-abi3-macosx_10_15_x86_64.whl", "a2aee998cce6213129b72401519d16fa412fe430edb7403a97e19397ccc8bbed"],
+    "Qt": ["https://files.pythonhosted.org/packages/06/af/c0e00d353cad261ee9ccd5f6039b7ef4e09a1cb9a22c6a4b233854f6fa30/pyqt5_qt5-5.15.19-py3-none-macosx_10_13_x86_64.whl", "cac6b78e4805848c25979a0622660251070781b6b4f810688a960cb44d1ae5a2"],
+    "sip": ["https://files.pythonhosted.org/packages/f9/4f/103ebb708eab27268be13a99e542012884bf2b108d51a559d38dc15c22dd/pyqt5_sip-12.20.2-cp312-cp312-macosx_10_9_universal2.whl", "57a8d7801c7af718bfe0be0ed6d24fad68d0f8ddca34004e0e91cf1eaba36821"],
+    "pyserial": ["https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl", "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0"],
+    "adb": ["https://dl.google.com/android/repository/platform-tools_r37.0.4-darwin.zip", "afc79bd65189cd57bbd55ee86cecbf5ceac7df986eb44c089fe20b2797112045"]
+  }
+}

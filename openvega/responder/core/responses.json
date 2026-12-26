@@ -1,0 +1,141 @@
+{
+  "strict_clients": {
+    "09deb37b93c36b6440e699333cee9036": "libamazon_lws, trusts only Amazon's own certificates"
+  },
+  "accepting_clients": {
+    "8a889e7a3d15642aeb93d20a85a5a1ca": "Arcus client, takes our certificate"
+  },
+  "network": {
+    "dns": {
+      "A": "${gateway_ip}",
+      "other": "NOERROR"
+    },
+    "ntp": {
+      "offset_seconds": 0
+    },
+    "captive": [
+      {
+        "match": {"host": "*", "path_suffix": "/generate_204"},
+        "status": 302,
+        "headers": {"Location": "http://firetvcaptiveportal.com/setup-bypass"}
+      },
+      {
+        "match": {"host": "*diagnostic.networking.aws.dev", "method": "POST"},
+        "status": 204
+      },
+      {
+        "match": {"host": "web.diagnostic.networking.aws.dev", "query_contains": "measurement=http200"},
+        "status": 200,
+        "headers": {"X-Amz-Net-Diagnosis": "1"},
+        "body": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      {
+        "match": {"path_suffix": "/HTTPConnTest.txt"},
+        "status": 200,
+        "body": "d0749aaba8b833466dfcbb0428e4f89c"
+      },
+      {
+        "match": {"host": "checkip.amazonaws.com"},
+        "status": 200,
+        "body": "${client_ip}\n"
+      },
+      {
+        "match": {"path": "/setup-bypass"},
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "body": "${portal_html}"
+      }
+    ],
+    "online": [
+      {
+        "match": {"host": "*", "path_suffix": "/generate_204"},
+        "status": 204
+      },
+      {
+        "match": {"host": "*diagnostic.networking.aws.dev", "method": "POST"},
+        "status": 204
+      },
+      {
+        "match": {"host": "web.diagnostic.networking.aws.dev", "query_contains": "measurement=http200"},
+        "status": 200,
+        "headers": {"X-Amz-Net-Diagnosis": "1"},
+        "body": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      {
+        "match": {"path_suffix": "/HTTPConnTest.txt"},
+        "status": 200,
+        "body": "d0749aaba8b833466dfcbb0428e4f89c"
+      },
+      {
+        "match": {"host": "checkip.amazonaws.com"},
+        "status": 200,
+        "body": "${client_ip}\n"
+      },
+      {
+        "match": {"host": "spectrum.s3.amazonaws.com"},
+        "status": 200,
+        "body": "ok"
+      }
+    ]
+  },
+  "setup_bypass": {
+    "inputd_lighthouse": {
+      "confirmed_on": ["250121-70N (4K Select)"],
+      "response_source": "vendor/70n-inputd-known-working.json",
+      "responses": [
+        {
+          "config_id": "aizz6oj8",
+          "version": 31,
+          "entity_tag": "0827921ba441459c80bb2b46a32006f6",
+          "relevant_delta": {
+            "application": "lab_settings_grid",
+            "intent_uri": "orpheus://com.amazon.smplighthouse.launcher.main/home?nav=l_settings",
+            "metric_key": "Lab70N_SettingsGrid",
+            "disable_ingress_flag": true
+          }
+        },
+        {
+          "config_id": "amdytu4l",
+          "version": 21,
+          "entity_tag": "b3d0f65a4bb677ed4d01ef9f0f2f298e",
+          "relevant_delta": {"event": "KEY_MENU", "tag": "lab_settings_grid"}
+        }
+      ],
+      "command": {"type": "HID", "name": "Menu", "consumer_usage": "0x0040"}
+    },
+    "turnstile_settings": {
+      "config_id": "an10xxl8",
+      "response_source": "vendor/turnstile-proven-v8.json",
+      "response_sha256": "235082e25e9e7bb356dda59b35e8137fdee7191479bcfa144d6358e92563fef9",
+      "remote": {
+        "approved_endpoints": ["/v1/FireTV", "/v1/FireTV/text"],
+        "entity_tag": "turnstile-v8-remote-1"
+      },
+      "commands": {
+        "start": {"method": "POST", "url": "http://${device_ip}:8009/apps/FireTVRemote", "expected_status": 201},
+        "launch": {
+          "method": "POST",
+          "url": "https://${device_ip}:8080/v1/FireTV/shortcut/${encoded_target}",
+          "header": "x-api-key: ${turnstile_api_key}",
+          "expected_status": 200
+        }
+      }
+    }
+  },
+  "developer_mode_bypass": {
+    "responses": [
+      {
+        "config_id": "albp25g6",
+        "body": {
+          "DeveloperMode": true,
+          "DeepSleep": false,
+          "AllowListURL": "https://d2n6s9c0ek2zo3.cloudfront.net"
+        }
+      },
+      {
+        "config_id": "aaaju865",
+        "body": {"DeveloperModeNewExperience": false}
+      }
+    ]
+  }
+}

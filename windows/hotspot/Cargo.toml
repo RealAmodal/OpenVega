@@ -1,0 +1,29 @@
+[package]
+name = "openvega-hotspot"
+version = "0.2.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Makes one adapter of a Windows PC a hotspot for Fire Sticks, for as long as OpenVega is open"
+rust-version = "1.82"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62"
+features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Devices_WiFiDirect",
+  "Devices_Enumeration",
+  "Security_Credentials",
+  "Win32_Foundation",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+  "Win32_System_WinRT",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

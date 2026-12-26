@@ -1,0 +1,126 @@
+id,name,asked_by,what_it_does,when
+a06u7jxn,Button actions,Inputd,What each remote shortcut opens: the list of apps and links,"Every start, then every 24 hours"
+aezitige,Button map,Inputd,"Which button triggers which shortcut, for each remote model","Every start, then every 24 hours"
+aizz6oj8,Button actions (70N),Inputd,The 70N version of Button actions,"Every start, then every 24 hours"
+amdytu4l,Button map (70N),Inputd,The 70N version of Button map,"Every start, then every 24 hours"
+a0jpaira,Applications list,Settings,Which system apps are listed in Manage Installed Applications,"When its Settings screen opens, if there is no saved copy or it is over 24 hours old"
+ab1r2sm9,App notifications list,Settings,Which apps are listed on the App Notifications screen,"When its Settings screen opens, if there is no saved copy or it is over 24 hours old"
+a9gvcuuu,App data usage list,Settings,Which apps are listed on the data usage screen,"When its Settings screen opens, if there is no saved copy or it is over 24 hours old"
+albp25g6,Developer Options,Settings,"Shows or hides Developer Options, and gives the address of the allow list","When its Settings screen opens, if there is no saved copy or it is over 24 hours old"
+aaaju865,Developer Mode screens,Settings,Picks the old or new Developer Mode screens,"When its Settings screen opens, if there is no saved copy or it is over 24 hours old"
+abw2lc5w,Rate your device,Settings,"When the rating pop-up may appear, and the link it opens","By a background task, or when Settings opens"
+ajphlab0,Settings switches,Settings,Notification Center version and some legal notice sections,"When its Settings screen opens, if there is no saved copy or it is over 24 hours old"
+ar4ozjoj,Unknown Settings config (102N),Settings,Only seen in 102N. Purpose not worked out,
+an10xxl8,Turnstile (phone remote),Turnstile,"Which controllers may use the local remote-control service, their keys, the paths they may use, and links they may open","When Turnstile starts, if its saved copy is over 24 hours old"
+axlqtcxk,Home screen,Launcher,Links and refresh times used by the Home screen,When Home opens
+a94mlyhb,Dual view buttons,Launcher,Turns the split-screen buttons on or off,
+aqmss7i3,Tile details,Launcher,Limits for Continue Watching and tile images,
+acy1fa7f,Subscription screens,Tigris,Turns parts of the subscription screens on or off,
+a0dpyxgi,Setup screens,Setup,How many app cards can be picked during setup,During setup
+a8jwesyo,App PIN,Parental controls,"PIN per app, and which system apps can skip it",
+a2e5yq34,Amazon Kids,Amazon Kids,"Kids features, supported devices and screen-time checks",
+an0nh5zt,Amazon Kids debug ID,Amazon Kids,Holds a debug ID. Purpose not fully worked out,
+axcoo1tz,Alberto (partner app data),Alberto Service,"Servers, timers and switches for sharing viewing data with partner apps","Every start, if its saved copy is out of date"
+ar4ri0pw,TV provider sign-in apps,TVE SSO companion,Which apps may ask for the shared TV provider sign-in,Every start
+a2q1a3ps,Security monitor,ADEP,How often the banned-app list and security checks run,Every start
+aqdu202n,App databases,DataStoreDaemon,"Who may read shared app databases, and their limits",Every start
+a5althh4,App usage tracking,usagestatsd,Which apps are counted in usage statistics,Every start
+ah51m3e4,Alexa screens,AROL,"Timeouts, caches and background rules for Alexa visual screens",Every start
+ap1zqm3m,Event uploads: ads,Ceviche,Where ad events are sent,Every start
+azfh313b,Event uploads: apps,Ceviche,Where app events are sent,Every start
+aghtfgf2,Event uploads: metrics routing,Ceviche,Which events are also sent as metrics,Very often
+akqb3wu2,Privacy choices sync,NeoPact,Policy for syncing consent and opt-out choices,
+a34qaver,Live TV service,Live Device Service,Live TV settings. In 518N only a test value is read,
+a8kaj7vk,Live TV filters,Live TV,"Which filter buttons the Live TV guide shows, and their order",
+axu112ol,Cloud streaming,Cloud streaming manager,Servers used for cloud streaming and its logs,
+ayxkzexk,Cloud streaming (70N),Cloud streaming manager,The 70N version of Cloud streaming,
+agkpl8rf,DRM key setup,Katoch,"Servers used to set up video copy protection, and whether it may restart the stick",
+a9b2iz2y,Video test files,AV sink test,Addresses of the test videos used to check the TV,
+aleztrft,Video test files (70N),AV sink test,The 70N version of Video test files,
+adsj1bll,AV sync test files,AV Sync,Addresses of the test media used by the AV sync screen,
+aekmmap5,Media tuning,MediaServer,Playback tuning,
+aogdu180,Screensaver features,Screensaver,Turns ambient screensaver features on or off,
+amac2qf6,Screensaver sponsored ads (beta),Screensaver,Timing and limits for sponsored screensavers,
+avtmcq83,Screensaver ads,Screensaver,"How many ads the screensaver shows, and how often",
+afudzeya,Screensaver photo metrics,Screensaver,How often screensaver photo metrics are sampled,
+aka7ypn2,In-app purchases,In-app purchases,Payment web pages and purchase rules,
+amshnpm0,In-app purchases service,In-app purchases,Purchase service settings,
+aejobgey,Alexa voice,PuffinApp,Turns Alexa voice features on or off,
+au23nlsl,Notifications,Notification service,"How long notifications stay, and their categories",
+a0quszy8,Failure recovery,failure-manager,"What the stick does after repeated failures, such as restarting",
+asl80eud,Background tasks,Task Manager,Stops or starts background tasks that are already registered,
+am8az4vi,Message rules,MessageRouter,Which components may message each other,
+aq3gduya,Service rules,ServiceRegistrar,Rules for third-party services,
+au6ozym2,Event rules,EventManager,Saved to disk. In 529N nothing reads it,
+ac74pnhk,Settings sync and experiments,DRCS,Timers for syncing Amazon experiments,
+a72hd7ob,Power,PowerSubServices,Power timers and retries,
+ao6p4e4h,Power (test),PowerSubServices,Test version of Power,
+arsp8c2a,Power (beta),PowerSubServices,Beta version of Power,
+acbxk505,Performance monitor,perfmonitord,Memory and performance event sampling,
+adwz8qsz,Performance monitor (second),perfmonitord,"Present in 518N, but nothing there fetches it",
+azbkiusn,Metrics,Minerva,Metrics upload tuning,"Once a day, at a random time"
+aijyw6xx,Metrics: real serial,Minerva,When metrics carry the real serial number,"Once a day, at a random time"
+at6wiq9l,Metrics: app side,Minerva,Sampling and upload limits for metrics,
+a6s4xcsq,Update test config,OTA service,Purpose not worked out,"Once a day, at a random time"
+aw277rn8,System log levels,loggingrcd,How much each program may write to the system log,
+a0jno31v,Log upload callers,logmgr,Which programs may ask for a log upload,"Once a day, at a random time"
+aqszemzw,Log upload dispatcher,logmgr,Points sticks at the log lists below,"Once a day, at a random time"
+aw8c15vb,Amazon Music,Amazon Music,Music app features,
+aje2ydn5,Amazon Music (test),Amazon Music,Test version of the music config,
+a7nw9bph,Home screen test (70N),Launcher,A test config. 70N fetches it and only logs it,
+a0qdxdnb,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+a1vs99gx,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+a29xhvj1,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+a36mbd1s,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+a56qsuov,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+a77sxfl0,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+a9rtb3t2,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+aa6zws3d,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+abzm55pp,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+ac56tw0c,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+aeuq8yvn,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+aev0wi8t,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+aev5bgi8,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+afie5cdi,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+ajpfzi7b,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+ajr4tmi0,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+akain0oe,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+as0xry01,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+atnolnu7,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+avxvuzj7,Log upload list,logmgr,Lists sticks whose logs Amazon wants uploaded. One of 20,"Once a day, at a random time"
+firetvcaptiveportal.com /generate_204,Internet check,Network service,"An empty 204 answer means online. A page or redirect means a hotel-style login, and opens the captive portal",Every start and every new connection
+fireoscaptiveportal.com /generate_204,Internet check (backup),Network service,Asked only when the first check fails,When the first internet check fails
+web.diagnostic.networking.aws.dev,Wi-Fi quality test,Network service,Measures the connection. Does not decide whether the stick is online,Keeps asking while online
+report.diagnostic.networking.aws.dev,Wi-Fi quality report,Network service,Uploads the Wi-Fi quality results,Keeps asking while online
+d2n6s9c0ek2zo3.cloudfront.net /,Developer Mode allow list,Settings,Says whether this stick may show Developer Mode. The address comes from AllowListURL in Developer Options,Every time My Fire TV or Developer Options opens
+ftvpes-na.amazon.com GetProviderAllowlists,Partner app list,Alberto Service,"Which apps are approved partners, and what each may do. Unlocks per-app sharing options","Every start, and after Clear data then Force stop on Alberto Service"
+ftvpes-na.amazon.com GetCustomerConsentEvents,Sharing choices: download,Alberto Service,The saved choices for sharing viewing data,When Alberto thinks it is due
+ftvpes-na.amazon.com PutCustomerConsentEvents,Sharing choices: upload,Alberto Service,Saves changes to those choices,When a sharing choice changes
+ftvpes-na.amazon.com UpdateContentEntitlements,Partner content upload,Alberto Service,Sends what content a partner app says you own,When a partner app reports it
+ftvpes-na.amazon.com UpdateCustomerManagedLists,Partner watchlist upload,Alberto Service,Sends watchlists from partner apps,When a partner app reports it
+ftvpes-na.amazon.com UpdateSubscriptionEntitlements,Partner subscription upload,Alberto Service,Sends subscriptions from partner apps,When a partner app reports it
+ktpx.amazon.com /epg/whitelistedProviders,Live TV providers,Live Device Service,"Which live TV services appear, with logos, links and order","Every channel sync, until its ttlMinutes runs out"
+ktpx.amazon.com /epg/linearTranslatedIds,Live TV channel IDs,Live Device Service,Matches channel IDs between services,Every channel sync
+idc-service-oz.amazon.com GetCustomerSetup,TV equipment: saved setup,Device Control,"The TV, soundbar and receiver set up for this remote",When Equipment Control needs it
+idc-service-oz.amazon.com GetClientConfiguration,TV equipment: remote codes,Device Control,Remote codes and button tables for the TV and soundbar,When Equipment Control needs it
+idc-service-oz.amazon.com GetOnboardingConfiguration,TV equipment: setup steps,Device Control,Choices shown while setting up a TV or soundbar,While setting up equipment
+idc-service-oz.amazon.com GetZeroTouchSetup,TV equipment: automatic setup,Device Control,Equipment found automatically,While setting up equipment
+idc-service-oz.amazon.com GetBrandsForUserDeviceType,TV equipment: brands,Device Control,The brand list shown when adding equipment,While adding equipment
+idc-service-oz.amazon.com,TV equipment: other,Device Control,"Other Equipment Control requests, such as the daily sync check","Once a day, or as set by timeToLiveInMins"
+d3uresdj8s1bcj.cloudfront.net /meta.json,Banned app list: version,ADEP,Says which version of the banned app list is current,When ADEP runs its check
+d3uresdj8s1bcj.cloudfront.net /blocklist,Banned app list,ADEP,"Apps to disable, by name or file hash. A match is disabled and shows a Security Alert",When the version above changes
+api.auth.adobe.com /api/v1/identities/certificates,Adobe sign-in certificate,TVE SSO companion,Certificate used to lock the TV provider sign-in,"Every start, until a valid answer is saved"
+firs-ta-g7g.amazon.com /FirsProxy/getDeviceCertificate,Sign-in device certificate,TVE SSO companion,Certificate that identifies the stick for TV provider sign-in,"Every start, until a valid answer is saved"
+m.media-amazon.com /images,Amazon pictures,Many screens,Profile pictures and icons. Needs a real image as the answer,When a screen shows the picture
+afx-cx-ext-na.amazon.com /casedes/graphql,Subscriptions,Tigris,Data for the subscriptions screens,When the subscriptions screen opens
+fxpsbs-na.amazon.com,Home screen content,Launcher,"Rows, cards and menus on Home, Browse, Library and Live",When Home or one of its tabs opens
+prod.devmode-proxy.devices.amazon.dev,Developer Mode check,Settings,Checks the stick while turning Developer Mode on,While turning on Developer Mode
+softwareupdates.amazon.com,Update check,OTA service,Asks for a firmware update,"During setup, Check for Updates, and regularly"
+api.amazon.com,Account sign-in and registration,MAP,Registers the stick and refreshes sign-in,During setup and regularly
+dcape-na.amazon.com,Country and time zone,MAP,"Customer country, marketplace and time zone",During setup
+todo-ta-g7g.amazon.com,Commands from Amazon,ACE messaging,A queue of jobs for the stick. An empty answer means none,Every start and regularly
+paifas.amazon.com,DRM keys,Katoch,Downloads video copy protection keys,Every start until it works
+www.googleapis.com,Google DRM certificate,Widevine,Needed to play protected video. Only Google can sign a valid answer,First protected video
+det-ta-g7g.amazon.com,Log upload,logmgr,Uploads device logs,Regularly
+pact-proxy.amazon.com,Privacy choices,NeoPact,Syncs consent and opt-out choices,Every start and regularly
+global.cmcs.service.amazonsilk.com,Silk metrics,Silk,Usage data from the Silk browser,While Silk is open

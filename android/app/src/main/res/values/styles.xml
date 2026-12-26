@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="OpenVega" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/side</item>
+        <item name="android:navigationBarColor">@color/page</item>
+    </style>
+    <color name="page">#212121</color>
+    <color name="logo">#1f1f1f</color>
+    <color name="side">#181818</color>
+</resources>

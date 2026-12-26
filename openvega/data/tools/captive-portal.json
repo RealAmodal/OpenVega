@@ -1,0 +1,8 @@
+{
+  "name": "Check firmware (Captive portal)",
+  "tool": {
+    "short": "Captive portal",
+    "icon": "window",
+    "restart": "New Network"
+  }
+}

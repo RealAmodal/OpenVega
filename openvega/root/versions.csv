@@ -1,0 +1,13 @@
+version,file,sha256,replace,why
+0.1,libopenvega-boot.so,e015fd21e888a009dcc4e62ceae3b26d7f7a794177cbff8527c176859771ba63,no,"Works as it is, so it is left alone"
+0.1,openvega-rootd,93c1704999082837153373be673389684b3e4bf75aaaad2e0c4ff65fa7ece0b1,no,"Works as it is, so it is left alone"
+0.1,openvega-roothelper,e46992543e70170e640bc69bf99a634985fcb9c5af4c2bc19a5afe02bd8eb59c,no,"Works as it is, so it is left alone"
+0.1,openvega-recoveryd,5173a8e56eaed5fd600a0aa242d2f23616102f15df01d208591e00bc6351f529,no,"Works as it is, so it is left alone"
+0.1,openvega-networkctl,263cf5e9dc0f69777ea6ed3cdd7c73ea7d59c8cb305ff577cdbe92df48b34452,yes,Network at boot works on a reset stick that has no network setting yet
+0.1,openvega-ota.sh,b95154acdfd4efffa11f6e90664f1ecdd12c00ce9dd2361376549747baeb8948,yes,"Blocks the update services that exist, instead of needing all five"
+0.1,openvega-brand.sh,b95649264073cc3ce50f94d96bac456b54e959805026cfe42a5787d658e112ba,no,"Works as it is, so it is left alone"
+0.1,openvega-logo.png,b86ba689f15d351a98c410337aa80d1ea23a8c0fc8c319588d2a4ff139cc1235,no,"Works as it is, so it is left alone"
+0.1,openvega-developer-options.sh,da6a2383cdec881039e2b00053f64b2a193a114145fa91bea4cf802db47be64d,no,"Works as it is, so it is left alone"
+0.1,openvega-protection.sh,614699ee39878f1a9b0e0adbe847c4354e6e7a29bfdc2c2e984025642c5b3422,yes,Telemetry blocking no longer turns off when the USB root helper is off
+0.1,openvega-network.sh,2a0908f08d03bf31b5ce61b85f6b0a04ee6b328f138c5d0785afb437efa49337,yes,Network at boot works on a reset stick that has no network setting yet
+0.1,openvega-recovery-usb.sh,95eef354ed05aa1b531c5fdc15678445040c24659d787b41d63597ed949c4132,no,"Works as it is, so it is left alone"

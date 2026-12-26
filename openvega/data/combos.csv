@@ -1,0 +1,22 @@
+label,name,hold,ms,then,ask
+Dev Menu,SystemStatusMonitor,DOWN+SELECT,3500,MENU,
+Voice 1,VoiceView,MENU+BACK,2500,,
+Voice 2,VoiceViewQuickSpeechMenuMode,BACK+SELECT,200,,
+Mag 1,ScreenMagnifier,FASTFORWARD+BACK,2500,,
+Mag 2,ScreenMagnifier2,MENU+SELECT,2500,,
+Mag Loc,ScreenMagnifierToggleLocatorMode,MENU+HOME,200,,
+Bnr 1,TextBanner,FASTFORWARD+REWIND,2500,,
+Bnr 2,TextBanner2,BACK+UP,2500,,
+Bnr ▲,TextBannerPaginateUp,BACK+LEFT,200,,
+Bnr ▼,TextBannerPaginateDown,BACK+RIGHT,200,,
+Banner,TextBannerToggleVisibility,BACK+DOWN,200,,
+HUD,LaunchHUD,HOME,1500,,
+Capture,Screenshot,MENU+REWIND,5500,,
+Logs 1,UploadSpectatorLogs,UP+PLAYPAUSE,3500,MENU,
+Logs 2,UploadSpectatorLogs2,UP+SELECT,3500,,
+Res,CycleOutputResolution,UP+REWIND,5500,,Change the TV resolution?
+Home 5s,Pairing,HOME,5500,,
+Unpair,ErasePairingInformation,LEFT+MENU,7500,,Unpair the remote from this Fire Stick?
+Reboot,Reboot,SELECT+PLAYPAUSE,5500,,Restart this Fire Stick?
+Reboot 2,Reboot2,HOME+DOWN,5500,,Restart this Fire Stick?
+Reset,DeepFactoryReset,RIGHT+BACK,12000,,Factory reset this Fire Stick? Everything on it will be erased.
