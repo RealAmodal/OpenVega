@@ -66,7 +66,7 @@ All 3 models: Developer Mode → root → persistence → native Android port. N
 
 **Setup Bypass:** not limited to factory firmware. Expected to work from 505N to 536N, so factory reset and second-hand sticks can also go setup → root, fully offline. Not tested end to end yet.
 
-## Custom OS
+## [Custom OS](https://github.com/RealAmodal/OpenVega-Custom-OS)
 
 <img align="right" width="340" src="docs/images/linux.jpg" alt="Custom Linux on a 4K Select">
 
