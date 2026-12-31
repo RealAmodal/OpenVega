@@ -421,10 +421,31 @@ class Blocking:
         stick.must(f"rm -f {' '.join(HOME + '/' + t for t in self.TOOLS)}", "Removing blocking")
 
 
-persistent, helper, offline, blocking = PATCHES = Persistence(), RootHelper(), OfflineMenu(), Blocking()
+class PermanentSetupBypass:
+    """Marks OOBE (Initial Setup) as complete. Until this setting is true, Vega OS opens Initial Setup on every boot."""
+    id, name = "setup", "Permanent Setup Bypass"
+    DONE = "com.amazon.devconf/system/oobe/oobe-complete"
+
+    def files(self, stick):
+        return []
+
+    def installed(self, stick):
+        return "'true'" in stick.root(f"vdcm get {self.DONE}")[1]
+
+    def install(self, stick):
+        stick.must(f"vdcm set {self.DONE} true", "Installing Permanent Setup Bypass")
+        stick.root("vlcm launch-app pkg://com.amazon.smplighthouse.launcher.main; vlcm terminate-app --pkg-id com.amazon.vegaoobe --force")
+
+    def remove(self, stick):
+        stick.must(f"vdcm set {self.DONE} false", "Removing Permanent Setup Bypass")
+
+
+persistent, helper, offline, blocking, setup = PATCHES = Persistence(), RootHelper(), OfflineMenu(), Blocking(), PermanentSetupBypass()
 
 
 def hashes(stick, paths):
+    if not paths:
+        return {}
     said = stick.root(f"sha256sum {' '.join(shlex.quote(p) for p in paths)} 2>/dev/null; true")[1]
     return {path: sha for sha, path in re.findall(r"^([0-9a-f]{64})\s+(\S+)\s*$", said, re.M)}
 

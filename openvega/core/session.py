@@ -497,6 +497,7 @@ class Session:
         if network.board and not here and not known:
             here = self.board_stick()  # you said which one it is
         if known and here and known is not here and not here.serial:
+            known.renamed = here.host if here.host != known.host else ""  # a factory reset changes the hostname; the serial number later confirms whether it is the same device
             self.drop(here, network) if here.host not in ("", host) else self.same_stick(here, known)  # it was not known yet
             here = None
         device = here or known
@@ -832,7 +833,7 @@ class Session:
             d.doing.go(name, FAILED, why)
             d.reported.discard(name)
             d.add(f"{tool.short} failed: key refused")
-            report.failed(d, name, tool.short, why)
+            self.keep_report(d, d.events[-1], name, tool.short, why)
         else:
             d.doing.go(name, NO_ANSWER)
             d.add(f"{tool.short}: no answer yet")
@@ -867,6 +868,12 @@ class Session:
                 device.model = model or device.model
                 device.keep(seen["serial"]) if self.save else setattr(device, "serial", seen["serial"])
             self.send_configs(device)
+        if seen["serial"] and device.renamed:
+            old = next((d for d in self.devices if not d.serial and d.host == device.renamed), None)
+            device.host, device.renamed = device.renamed, ""
+            if old:
+                self.same_stick(old, device)
+            device.write()
         news = bool(model and not device.model)
         device.model = model or device.model
         if seen.get("browser") and seen["browser"] != device.browser:
@@ -1020,6 +1027,7 @@ class Session:
         for one in ("job", what):  # the whole job, and its part. Tried again: its problem card goes
             d.doing.go(one, WORKING)
         d.reported.discard(what)
+        d.tried = len(d.events)
         work = Work(self.loop, d.endpoint, job, lambda: self.works.remove(work))
         work.told.connect(lambda part, how, words: self.work_told(d, part, how, words))
         work.ended.connect(lambda now, wrong: (setattr(d, "last_log", list(work.stick.log)), self.work_ended(d, what, now, wrong)))
@@ -1042,11 +1050,23 @@ class Session:
             d.add({"installed": f"{name} installed", "updated": f"{name} updated"}.get(how, f"{name} failed: {words}"))
         self.show_work(d)
 
+    def keep_report(self, d, event, what, name, why):
+        """Attach the failure report to its history entry, so it can still be sent from there later. With telemetry on, it has already been sent."""
+        made = report.failed(d, what, name, why)
+        event.update({"reported": True} if report.sharing else {"report": {**made, "what": what}})
+        d.write()
+
     def work_ended(self, d, what, now, wrong):
         if what != "look":
             report.tool(d, what, "failed" if wrong else "ok", what if wrong else "")
             if wrong:
-                report.failed(d, what, next((p.name for p in rooting.PATCHES if p.id == what), "Root"), wrong)
+                name = next((p.name for p in rooting.PATCHES if p.id == what), "Root")
+                d.add(f"{name} failed: {' '.join(wrong.split())}")
+                self.keep_report(d, d.events[-1], what, name, wrong)
+            for event in d.events[d.tried:]:  # parts that failed during this run get a report too, now that the log of the run is complete
+                name, failed, why = event["what"].partition(" failed: ")
+                if failed and "reported" not in event and "report" not in event:
+                    self.keep_report(d, event, next((p.id for p in rooting.PATCHES if p.name == name), what), name, why)
         had = d.patches
         while d.doing.which(WORKING):
             d.doing.end(d.doing.which(WORKING))
@@ -1089,7 +1109,7 @@ class Session:
         if wrong:
             d.doing.go(CUSTOM_OS, FAILED, wrong)
             d.add(f"{custom_os.TOOL.short} failed: {wrong}")
-            report.failed(d, CUSTOM_OS, custom_os.TOOL.short, wrong)
+            self.keep_report(d, d.events[-1], CUSTOM_OS, custom_os.TOOL.short, wrong)
         else:
             d.port = port
             d.doing.go(CUSTOM_OS, ON)

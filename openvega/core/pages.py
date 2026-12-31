@@ -51,9 +51,15 @@ def when(said):
     return f"{at:%H:%M}" if at.date() == datetime.date.today() else f"{at.day} {at:%b %H:%M}"
 
 
+def recent(d, count):
+    """Return the latest history entries, newest first. Older entries with an unsent report stay in the list, so the report can still be sent."""
+    waiting = [e for e in d.events[:-count] if e.get("report")][-(count - 1):]
+    return (waiting + d.events[-(count - len(waiting)):])[::-1]
+
+
 def history(d, count):
     """[(when, what)], newest first."""
-    return [(when(e["time"]), e["what"]) for e in d.events[-count:][::-1]]
+    return [(when(e["time"]), e["what"]) for e in recent(d, count)]
 
 
 def facts(d):

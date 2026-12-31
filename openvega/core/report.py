@@ -14,6 +14,7 @@ import sys
 import threading
 import time
 import traceback
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -30,6 +31,8 @@ ERRORS = []  # newest last: {"time", "kind", "where", "text"}
 sharing = False  # Settings > General: Anonymous telemetry
 waiting = queue.Queue()
 listeners = []  # told of each error, from any thread
+
+ISSUE = "https://github.com/RealAmodal/OpenVega/issues/new?"
 
 
 def scrub(text, d=None):
@@ -114,9 +117,15 @@ def steps(d, count=15):
     return [f"  {e['time']}  {e['what']}" for e in d.events[-count:]]
 
 
+def own_log(count=40):
+    """Return the last lines of OpenVega's own log, for a failure that has no log of its own."""
+    with log.lock:
+        return [line[:300] for line in list(log.LINES)[-count:]]
+
+
 def failure(d, what, name, why):
     """A part that failed on this stick: the stick, the reason, every step and command of the try with what came back, then its history."""
-    text = "\n".join(facts(d) + ["", f"{name} failed: {why}"] + (["", "Log:"] + d.last_log if d.last_log else []) + ["", "History:"] + steps(d))
+    text = "\n".join(facts(d) + ["", f"{name} failed: {why}", "", "Log:"] + (d.last_log or own_log()) + ["", "History:"] + steps(d))
     return {"title": f"{name} failed", "text": scrub(text, d), "props": {"kind": "failure", "tool": what, **stick(d)},
             "ask": "Upload an error report?", "about": "An error report was created for this problem. Uploading it can help get it fixed sooner."}
 
@@ -137,6 +146,19 @@ def crash(entry):
 def deliver(report):
     """Sent exactly as it was shown."""
     post(made("report", {**report["props"], "report": report["text"]}))
+
+
+def with_answers(report, answers):
+    """Prepend what the user entered in the report dialog to the report text. answers: [(label, text)]; empty ones are skipped."""
+    lines = [f"{name}: {words}" for name, words in answers if words]
+    return {**report, "text": "\n".join([*lines, *[""] * bool(lines), report["text"]])}
+
+
+def issue(report, comment=""):
+    """Return the URL of a pre-filled GitHub issue form. Nothing is submitted until the user does so on GitHub."""
+    props = report["props"]
+    return ISSUE + urllib.parse.urlencode({"template": "bug.yml", "title": report["title"], "version": VERSION, "os": system.NAME, "model": props.get("model", ""),
+                                           "firmware": props.get("firmware", ""), "what": comment, "log": report["text"][-3000:]})
 
 
 def failed(d, what, name, why):

@@ -5,6 +5,7 @@ from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtGui import QIcon, QKeySequence
 from PyQt5.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QShortcut, QVBoxLayout, QWidget
 
+from openvega import VERSION
 from openvega.core import report
 
 from openvega.core.board import PINS
@@ -118,7 +119,7 @@ class Settings(QWidget):
         for button in (self.buttons[self.general], self.buttons[self.adapters], self.buttons[self.errors], self.boards_title, *chips):
             left.addWidget(button)
         left.addStretch()
-        name = row(QLabel(pixmap=logo(36)), 6, label("OpenVega", "head"), None)
+        name = row(QLabel(pixmap=logo(36)), 6, label("OpenVega", "head"), 6, label(VERSION, "soft"), None)
         name.setContentsMargins(11, 8, 8, 12)
         left.addLayout(name)
 

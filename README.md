@@ -1,4 +1,4 @@
-# <img align="center" width="56" src="docs/images/logo.png" alt=""> OpenVega 0.2.0 (pre-release)
+# <img align="center" width="56" src="docs/images/logo.png" alt=""> OpenVega 0.2.1 (pre-release)
 
 [XDA thread](https://xdaforums.com/t/root-openvega-persistent-root-for-vega-os-fire-tv-sticks-4k-select.4810626/)
 

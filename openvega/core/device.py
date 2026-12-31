@@ -56,10 +56,12 @@ class Device:
         self.port, self.system = None, ""  # the serial line of the custom OS that runs on it, and its name
         self.network, self.turnstile = None, False  # turnstile: it takes button presses over the network
         self.away = 0  # since when it is gone from its Ethernet adapter or ESP32-S3. 0: it is not
+        self.renamed = ""  # its likely new hostname after a factory reset, until the serial number confirms it
         self.arrived, self.new, self.said_rooted = time.monotonic(), False, False
         self.asked_now = set()  # what it asked for since the last thing that was sent to it
         self.browser, self.reset_sent = "", 0  # the Chromium version its captive portal showed, and when a factory reset was sent to it
         self.counted, self.used, self.reported, self.last_log = False, set(), set(), []  # last_log: every step of its last try, for a report  # sent while OpenVega is open: that it was found, which tools worked, which failures were reported
+        self.tried = 0  # index in events where the latest run starts
 
     def known(self):
         """While nothing is known about it yet. Empty once its model is: the serial can come much later, and nothing has to wait for it."""
@@ -87,6 +89,18 @@ class Device:
 
     def add(self, what, **changes):
         self.events.append({"time": time.strftime("%Y-%m-%d %H:%M"), "what": what, "set": changes.get("set", {})})
+        self.write()
+
+    def waiting(self):
+        """Return the history entries that have an unsent report."""
+        return [event for event in self.events if event.get("report")]
+
+    def settle(self, event, sent):
+        """Mark the report of a history entry as sent or dismissed."""
+        if sent:
+            self.reported.add(event["report"]["what"])
+        del event["report"]
+        event["reported"] = sent
         self.write()
 
     def changed(self, index):

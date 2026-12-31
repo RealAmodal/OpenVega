@@ -169,7 +169,8 @@ def dress(app, dark=True):
         QComboBox {{ background: {raised}; border: 1px solid {line}; border-radius: 6px; padding: 3px 7px; }}
         QComboBox::drop-down {{ border: none; width: 18px; }}
         QComboBox QAbstractItemView {{ background: {raised}; border: 1px solid {line}; outline: none; }}
-        QLineEdit {{ background: {raised}; border: 1px solid {line}; border-radius: 6px; padding: 3px 7px; }}
+        QLineEdit, QDialog QPlainTextEdit {{ background: {raised}; border: 1px solid {line}; border-radius: 6px; padding: 3px 7px; }}
+        QLabel#dot {{ background: {AMBER}; border-radius: 3px; }}
         QLineEdit:focus {{ border-color: {soft}; }}
         QLineEdit#name {{ background: transparent; border-color: transparent; font-size: {size * 1.4:.1f}pt; font-weight: 600; padding: 1px 0; }}
         QLineEdit#name:focus {{ border-color: transparent; border-bottom-color: {soft}; border-radius: 0; }}

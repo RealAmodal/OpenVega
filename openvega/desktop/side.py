@@ -5,7 +5,7 @@ from PyQt5.QtCore import QSize, Qt, QUrl, pyqtSignal
 from PyQt5.QtGui import QDesktopServices, QImageReader, QPainter, QPainterPath, QPixmap
 from PyQt5.QtWidgets import QApplication, QDialog, QFrame, QLabel, QLineEdit, QMenu, QPushButton, QScrollArea, QSizePolicy, QToolButton, QVBoxLayout, QWidget
 
-from openvega import DATA
+from openvega import DATA, VERSION
 from openvega.core.names import BOARD, PASSWORD, REPLUG, USES, WIFI
 from openvega.core.network import Network
 from openvega.desktop.style import AMBER, GREEN, GREY, YELLOW, icon, picture
@@ -87,6 +87,13 @@ class StickCard(Press):
         inside.setContentsMargins(0, 0, 0, 0)
         self.setLayout(inside)
         self.setFixedHeight(ROW)
+        self.dot = QLabel(self, objectName="dot", toolTip="Unsent report")  # overlaid, not in the layout, so the row stays aligned with the others
+        self.dot.setFixedSize(6, 6)
+        self.dot.setVisible(bool(d.waiting()))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.dot.move(self.width() - 14, (ROW - 6) // 2)
 
     def paintEvent(self, event):
         super().paintEvent(event)
@@ -211,6 +218,9 @@ class Side(QFrame):
         last = QVBoxLayout(bottom)
         last.setContentsMargins(0, 0, 0, 0)
         last.setSpacing(0)
+        self.newer, self.version = QPushButton(icon("updates", size=13), "", objectName="add"), ""
+        self.newer.hide()
+        last.addWidget(self.newer)
         last.addWidget(self.tools)
         last.addWidget(self.help)
         last.addWidget(self.status)
@@ -220,7 +230,12 @@ class Side(QFrame):
         give.setSpacing(0)
         give.setStretch(0, 1)
         last.addLayout(give)
-        last.addWidget(self.settings)
+        self.number = label(VERSION, "soft")
+        self.number.setContentsMargins(0, 0, 10, 0)
+        about = row(self.settings, self.number)
+        about.setSpacing(0)
+        about.setStretch(0, 1)
+        last.addLayout(about)
         whole.addWidget(bottom)
 
     def copy_bitcoin(self):
@@ -229,10 +244,10 @@ class Side(QFrame):
 
     def set_folded(self, folded):
         self.folded = folded
-        for part in (self.list, self.bitcoin):
+        for part in (self.list, self.bitcoin, self.number):
             part.setHidden(folded)
         self.below.setVisible(folded)
-        for button, words in ((self.new, "New"), (self.tools, TOOLS), (self.help, HELP), (self.status, STATUS), (self.coffee, "Buy Me a Coffee"), (self.settings, "Settings")):
+        for button, words in ((self.new, "New"), (self.newer, self.version), (self.tools, TOOLS), (self.help, HELP), (self.status, STATUS), (self.coffee, "Buy Me a Coffee"), (self.settings, "Settings")):
             button.setText("" if folded else words)
             button.setToolTip(words if folded else "")
         self.fold.setFocus()  # or the name box would take it
@@ -245,7 +260,7 @@ class Side(QFrame):
         one, n, uses, hanging, could_be, remotes = board
         self.known = known
         now = [(who, who.state, who.says()) if isinstance(who, Network) else who for who, _ in groups], [
-            [(d, d.title(), *more) for d, *more in sticks] for _, sticks in groups], current, set(self.closed), [
+            [(d, d.title(), bool(d.waiting()), *more) for d, *more in sticks] for _, sticks in groups], current, set(self.closed), [
             (d, d.called()) for d in could_be], one.letter, one.ready, uses, hanging, n and (n.state, n.says()), remotes
         if now == self.now:  # nothing changed, so don't take a button away from under the mouse
             return

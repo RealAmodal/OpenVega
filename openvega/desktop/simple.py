@@ -18,6 +18,7 @@ def without_lines(made):
 class Simple(QWidget):
     """Most people know nothing about Vega OS, so this is only what the stick is, then the tools that work on it, each with one button, like Magisk's home."""
     asked = pyqtSignal(object, object, object, object)  # stick, what a control does, its new value, and a password: see core/cards.py, do()
+    reported = pyqtSignal()  # emitted after a report was uploaded
 
     def __init__(self):
         super().__init__()
@@ -147,11 +148,15 @@ class Simple(QWidget):
 
     def preview(self, d, what):
         """Report... shows the report first. True once it is uploaded."""
-        made = to_report(d, what)
-        if not ReportView(self, made).exec_():
+        waiting = [event for event in d.waiting() if event["report"]["what"] == what]  # history entries for the same failure
+        made = ReportView.ask(self, to_report(d, what), later=bool(waiting))
+        if not made:
             return False
         report.deliver(made)
         d.reported.add(what)
+        for event in waiting:
+            d.settle(event, True)
+        self.reported.emit()
         return True
 
 

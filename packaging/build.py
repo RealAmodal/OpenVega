@@ -120,7 +120,14 @@ def linux():
     shutil.copy(ROOT / "openvega_gui.py", to)
     (to / "openvega_gui.py").chmod(0o755)
     papers(to)
+    sums(to)
     zipped(to, OUT / f"{to.name}.zip")
+
+
+def sums(to):
+    """Write SHA256SUMS for the package, so the updater can detect locally modified files. To verify by hand: sha256sum -c SHA256SUMS"""
+    lines = [f"{hashlib.sha256(one.read_bytes()).hexdigest()}  {one.relative_to(to).as_posix()}\n" for one in sorted(to.rglob("*")) if one.is_file()]
+    (to / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
 
 
 # Windows

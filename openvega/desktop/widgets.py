@@ -1,10 +1,11 @@
 """Small building blocks shared by OpenVega's pages."""
 import time
 
-from PyQt5.QtCore import QEasingCurve, QPointF, QRectF, QSortFilterProxyModel, Qt, QTimer, QVariantAnimation
-from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPainter, QPalette, QPen, QStandardItem, QStandardItemModel
-from PyQt5.QtWidgets import QAbstractButton, QApplication, QComboBox, QDialog, QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QPlainTextEdit, QPushButton, QTreeView, QVBoxLayout, QWidget
+from PyQt5.QtCore import QEasingCurve, QPointF, QRectF, QSortFilterProxyModel, Qt, QTimer, QUrl, QVariantAnimation
+from PyQt5.QtGui import QColor, QDesktopServices, QFont, QFontDatabase, QPainter, QPalette, QPen, QStandardItem, QStandardItemModel
+from PyQt5.QtWidgets import QAbstractButton, QApplication, QComboBox, QDialog, QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QPlainTextEdit, QPushButton, QSizePolicy, QTreeView, QVBoxLayout, QWidget
 
+from openvega.core import report as reports
 from openvega.desktop.style import GREEN, GREY, RED, icon, mix, picture
 
 CIRCLE = 44  # how wide the circle around a tool's icon is
@@ -247,34 +248,55 @@ class Problem(Card):
 
 
 class ReportView(QDialog):
-    """Report...: why it helps, that it is anonymous, then the report itself in a box, exactly as it would be uploaded.
-    Uploading is a choice: neither button is picked for you, and Enter does nothing."""
+    """Report dialog: says why reporting helps, shows the report exactly as it would be uploaded, and has an optional comment field. The comment is prepended to the report.
+    Uploading is opt-in: there is no default button, so Enter does nothing. later: the report can still be sent from the device's history, so the cancel button reads "Not now"."""
 
     LEFT_OUT = ["Serial number", "IP address"]  # the IP: the PostHog project discards it
 
-    def __init__(self, parent, report):
+    def __init__(self, parent, report, later=False):
         super().__init__(parent, windowTitle="Error report")
-        text = QPlainTextEdit(report["text"], readOnly=True, objectName="log", lineWrapMode=QPlainTextEdit.NoWrap)
+        self.report = report
+        self.text = text = QPlainTextEdit(report["text"], readOnly=True, objectName="log", lineWrapMode=QPlainTextEdit.NoWrap)
         fixed = QFontDatabase.systemFont(QFontDatabase.FixedFont)
         fixed.setStyleHint(QFont.TypeWriter)  # a code font, so it is plain what gets uploaded
         text.setFont(fixed)
-        text.setMinimumSize(720, 340)
-        no, yes = QPushButton("Don't upload", clicked=self.reject), QPushButton("Upload anonymous report", clicked=self.accept)
+        box = max(120, min(340, QApplication.primaryScreen().availableGeometry().height() - 500))  # the other widgets take about 500 px, and the whole dialog has to fit a small laptop screen
+        text.setMinimumSize(720, box)
+        text.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Ignored)  # use this height, not the size hint of the text box
+        no, yes = QPushButton("Not now" if later else "Don't upload", clicked=self.reject), QPushButton("Upload anonymous report", clicked=self.accept)
+        yes.setProperty("look", "main")
         for button in (no, yes):
             button.setAutoDefault(False)
+        self.comment = QPlainTextEdit(maximumHeight=64)
+        about = label(report["about"] + ' Want a reply? <a href="x">Report it on GitHub</a> instead.', wordWrap=True, textFormat=Qt.RichText)
+        about.linkActivated.connect(lambda _: QDesktopServices.openUrl(QUrl(reports.issue(report, self.comment.toPlainText().strip()))))
         lines = QVBoxLayout(self)
         lines.setContentsMargins(18, 16, 18, 16)
         lines.addWidget(label(report["ask"], "big"))
         lines.addSpacing(8)
-        lines.addWidget(label(report["about"], wordWrap=True))
+        lines.addWidget(about)
         lines.addSpacing(4)
         lines.addWidget(label("Not included:", "soft"))
         for thing in self.LEFT_OUT:
             lines.addWidget(label("\u2022  " + thing, "soft"))
         lines.addSpacing(12)
         lines.addWidget(text, 1)
+        lines.addSpacing(14)
+        lines.addWidget(label("Comment (optional)"))
+        lines.addSpacing(4)
+        lines.addWidget(self.comment)
         lines.addSpacing(12)
-        lines.addLayout(row(None, no, 8, yes))
+        lines.addLayout(row(*([label("You can still send it later, from this stick's History.", "soft")] if later else []), None, no, 8, yes))
+
+    def filled(self):
+        """Return the report to upload: the comment, if any, followed by the report as shown."""
+        return reports.with_answers({**self.report, "text": self.text.toPlainText()}, [("Comment", self.comment.toPlainText().strip())])
+
+    @classmethod
+    def ask(cls, parent, report, later=False):
+        """Show the dialog. Returns the report to upload, or None if it was cancelled."""
+        view = cls(parent, report, later)
+        return view.filled() if view.exec_() else None
 
 
 class Switch(QAbstractButton):

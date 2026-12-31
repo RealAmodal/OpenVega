@@ -8,6 +8,6 @@ data      tools, configs, firmware lists, help and pictures, the same for every 
 The Android app is in android/ at the top of the repository. It runs core and shows it its own way."""
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 HOME = Path(__file__).resolve().parent
 DATA = HOME / "data"

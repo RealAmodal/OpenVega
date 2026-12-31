@@ -140,6 +140,20 @@ class KnownAgain(unittest.TestCase):
         self.assertIn("setup-bypass-turnstile", old.configs["on"])
         self.assertEqual((old.host, old.ip), (TWO, "10.89.1.5"))
 
+    def test_not_saved_twice_after_a_factory_reset(self):
+        """Same order as in the log of a real 70N: the new hostname first, then the MAC address of its adapter without a hostname, then the serial number."""
+        d = self.says(self.join(ONE), "SERIAL1", model="AFTCA002", version="701010007020", build="70N")
+        d.configs.update(on=["setup-bypass-menu"], clock=5)
+        self.s.drop(d, d.network)
+        for _ in range(2):  # twice: the same sequence again on the next start
+            n = Hotspot()
+            self.s.on_joined(n, "10.89.1.5", ADAPTER, TWO)
+            self.s.on_joined(n, "10.89.1.5", ADAPTER, "")
+            now = self.says(next(x for x in self.s.devices if x.network is n), "SERIAL1", model="AFTCA002", version="701010007020", build="70N")
+            self.assertEqual((now, d.host, self.files(), len(self.s.devices)), (d, TWO, ["SERIAL1"], 1))
+            self.assertEqual((d.configs["on"], d.configs["clock"]), (["setup-bypass-menu"], 5))
+            self.s.drop(d, n)
+
     def test_two_sticks_in_one_adapter(self):
         first = self.says(self.join(ONE))
         first.network = None

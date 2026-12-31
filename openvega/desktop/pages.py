@@ -1,12 +1,12 @@
 """Parts of a Fire Stick's page: what happened to it, and the panel with what is known about it."""
-from PyQt5.QtCore import QEvent, QSize, Qt, QTimer
+from PyQt5.QtCore import QEvent, QSize, Qt, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QPushButton, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
-from openvega.core.pages import every_tool, history
+from openvega.core.pages import every_tool, history, recent
 from openvega.desktop.side import Name
 from openvega.desktop.status import written
 from openvega.desktop.style import GREY, icon, picture
-from openvega.desktop.widgets import Card, Press, Toggle, empty, glyph, label, row
+from openvega.desktop.widgets import Card, Press, Toggle, empty, glyph, label, link, row
 
 class Scrolls(QScrollArea):
     """A stick's page. It only scrolls when there is too little height for it, such as above the on-screen keyboard."""
@@ -26,8 +26,10 @@ class Scrolls(QScrollArea):
 
 class History(QWidget):
     """What happened to this stick, newest first: the line on top is what is going on now, the ones under it are past. Always as tall, and under the tools, so nothing moves for it.
-    The buttons are the ones that are about its history. The whole of it is under Advanced."""
+    The buttons are the ones that are about its history. The whole of it is under Advanced.
+    A failed entry has Report... and Dismiss until its report is sent or dismissed."""
     LINES = 4
+    asked = pyqtSignal(str, object)  # action ("report" or "dismiss") and the history entry
 
     def __init__(self, *buttons):
         super().__init__()
@@ -49,14 +51,17 @@ class History(QWidget):
         inside.setContentsMargins(0, 2, 0, 0)
         inside.setSpacing(4)
         self.arrow.show_at(1)
-        self.now, self.lines = None, []
+        self.now, self.lines, self.marks, self.events = None, [], [], []
         for n in range(self.LINES):
             when, what = label(look="soft"), Name("", "" if n == 0 else "soft")
-            line = row(when, 14, what)
+            send, drop = (link(words, lambda n=n, what=what_: self.asked.emit(what, self.events[n])) for words, what_ in (("Report\u2026", "report"), ("Dismiss", "dismiss")))
+            done = label("Reported", "soft")
+            line = row(when, 14, what, 14, send, 12, drop, done)
             line.setSpacing(0)
             line.setStretch(2, 1)
             inside.addLayout(line)
             self.lines.append((when, what))
+            self.marks.append((send, drop, done))
 
     def show_open(self, is_open):
         self.below.setVisible(is_open)
@@ -65,6 +70,11 @@ class History(QWidget):
     def show_stick(self, d):
         now = history(d, self.LINES)
         now += [("", "")] * (self.LINES - len(now))
+        self.events = recent(d, self.LINES)
+        for (send, drop, done), event in zip(self.marks, self.events + [{}] * self.LINES):
+            send.setVisible(bool(event.get("report")))
+            drop.setVisible(bool(event.get("report")))
+            done.setVisible(event.get("reported") is True)
         if now != self.now:
             self.now = now
             self.lines[0][0].ensurePolished()

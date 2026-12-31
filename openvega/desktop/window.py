@@ -1,4 +1,5 @@
 """The window. What it shows of the sticks and what its buttons do to them is in core/session.py; this is only how it looks."""
+import os
 import sys
 import time
 
@@ -10,13 +11,13 @@ from PyQt5.QtWidgets import (
     QMessageBox, QPlainTextEdit, QPushButton, QSplitter, QStackedWidget, QTabWidget, QToolButton, QVBoxLayout)
 
 from openvega import HOME
-from openvega.core import adb, cards, custom_os, log, report, tools
+from openvega.core import adb, cards, custom_os, log, report, tools, update
 from openvega.core.device import USER, pretty_action, pretty_key, saved
 from openvega.core.names import ADAPTER, BLUETOOTH, BOARD, TURNSTILE, USB
 from openvega.core.pages import facts
 from openvega.core.presses import COMBOS
 from openvega.core.session import REFUSED, Session, read_csv
-from openvega.core.tools import FAILED
+from openvega.core.tools import FAILED, WORKING
 from openvega.core.work import Ask
 from openvega.desktop.configs_view import Configs
 from openvega.desktop.guide import Guide
@@ -45,7 +46,7 @@ class Window(QMainWindow, Session):
     def __init__(self, devices, watch=True, save=True):
         super().__init__(windowTitle="OpenVega")
         self.setWindowFlag(Qt.FramelessWindowHint)  # its bar at the top is ours, see topbar.py
-        self.shell = None
+        self.shell, self.updated, self.updates, self.getting = None, False, [], False
         self.begin(Loop(self), devices, save)
 
         # left: each hotspot that is on with its Fire Sticks inside, then the other Fire Sticks
@@ -120,6 +121,8 @@ class Window(QMainWindow, Session):
         self.first.layout().setSpacing(0)
         self.first.layout().addStretch(1)
         self.simple.asked.connect(self.do)
+        self.simple.reported.connect(self.show_reports)
+        self.history.asked.connect(self.report_line)
         self.errored.connect(self.offer_error)
         report.listeners.append(self.errored.emit)  # from any thread: the signal brings it here
         self.remote = Remote(self.show_panels)
@@ -347,6 +350,36 @@ class Window(QMainWindow, Session):
         box.exec_()
         return box.clickedButton() is go
 
+    # updates
+    def offer(self, release, quiet):
+        if release:
+            self.side.version = f"Update to {release['tag_name'][1:]}"
+            self.side.newer.setText("" if self.side.folded else self.side.version)
+            self.side.newer.clicked.connect(lambda: self.update_to(release))
+            self.updates.append(self.side.newer)
+            self.side.newer.show()
+        if quiet:
+            self.updates.append(QPushButton("Install", clicked=lambda: self.update_to(quiet)))
+            self.options.general.add(f"Pre-release {quiet['tag_name'][1:]}", self.updates[-1])
+        self.fill_list()
+
+    def update_to(self, release):
+        changed = update.changed()
+        more = f"\nand {len(changed) - 8} more" if len(changed) > 8 else ""
+        if changed and not self.ask_first("Your current version has custom changes:\n\n" + "\n".join(changed[:8]) + more + f"\n\nThe update replaces them. A backup of your current version is kept in {update.BACKUP.name}.", "Update"):
+            return
+        self.getting = True
+        self.fill_list()
+
+        def ended(wrong):
+            self.getting = False
+            self.fill_list()
+            if wrong:
+                self.problem("Update failed", wrong)
+            else:
+                self.updated = self.close()
+        update.get(self.loop, release, ended)
+
     # the configs of a stick
     def problem(self, title, why="", report=None, more=""):
         """Anything that went wrong and isn't about one tool, on every page in the same place. Without a title it goes."""
@@ -370,12 +403,27 @@ class Window(QMainWindow, Session):
 
     def preview_error(self):
         """Report… on OpenVega's own error: the newest one, shown first."""
-        made = report.crash(report.ERRORS[-1])
-        if not ReportView(self, made).exec_():
+        made = ReportView.ask(self, report.crash(report.ERRORS[-1]))
+        if not made:
             return False
         report.deliver(made)
         QTimer.singleShot(3000, self.card.hide)
         return True
+
+    def report_line(self, what, event):
+        """Handle Report... or Dismiss on a history entry: send its stored report, or discard it."""
+        made = what == "report" and ReportView.ask(self, event["report"], later=True)
+        if made:
+            report.deliver(made)
+        if made or what == "dismiss":
+            self.current.settle(event, bool(made))
+            self.show_reports()
+            self.simple.show_stick(self.current)
+
+    def show_reports(self):
+        """Refresh the history entry and the sidebar dot after a report was sent or dismissed."""
+        self.fill_list()
+        self.history.show_stick(self.current)
 
     def offer_error(self):
         """OpenVega itself went wrong, with Report… while telemetry is off."""
@@ -550,6 +598,8 @@ class Window(QMainWindow, Session):
     def fill_list(self):
         self.side.show_groups([(who, [(d, *self.in_list(d)) for d in sticks]) for who, sticks in self.groups()], self.current,
                               (self.board, self.board_network(), self.uses(), self.hanging(), self.could_be(), self.connections()), [d for d in self.devices if d.known_again()])
+        for button in self.updates:  # updating is disabled while a job is running, like the other actions
+            button.setEnabled(not (self.getting or self.board.working() or any(d.doing.which(WORKING) for d in self.devices)))
 
     def change_setting(self, name, value):
         super().change_setting(name, value)
@@ -728,7 +778,17 @@ def main():
     again.setSocketOptions(QLocalServer.UserAccessOption)
     again.newConnection.connect(lambda: (again.nextPendingConnection().deleteLater(), window.come_forward()))
     again.listen(door)
-    return app.exec_()
+    if system.NAME == "Linux":
+        update.look(window.loop, window.offer)
+    code = app.exec_()
+    if window.updated:
+        try:
+            update.put()
+        except OSError:
+            log.error("openvega")
+        lock.unlock()
+        os.execv(sys.executable, [sys.executable, str(HOME.parent / "openvega_gui.py")])
+    return code
 
 
 if __name__ == "__main__":
